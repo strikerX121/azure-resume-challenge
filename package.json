@@ -11,6 +11,7 @@
     "test:funnel": "node scripts/run-python.mjs scripts/test-contact-funnel.py",
     "test:emr": "node scripts/run-python.mjs scripts/test-emr-referral.py",
     "test:portfolio": "node scripts/run-python.mjs scripts/test-portfolio-batch-a.py",
+    "test:catalogue": "node scripts/run-python.mjs scripts/test-portfolio-catalogue-expansion.py",
     "test:portfolio:browser": "node scripts/run-python.mjs scripts/test-portfolio-batch-a-browser.py",
     "check:copy": "node scripts/check-no-em-dashes.mjs",
     "check:upload": "node scripts/check-upload-policy.mjs",

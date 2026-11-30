@@ -31,6 +31,7 @@ const EXCLUDED = [
   // Engagements and people ruled out of public copy.
   ['LT Accounting', /\bLT Accounting\b/i],
   ['Leslie', /\bLeslie\b/],
+  ['LT Accounting domain', /ltaccountingservices/i],
   ['Pierre Point', /\bPierre Point\b/i],
   ['Caribbean Eye Institute', /\bCaribbean Eye Institute\b/i],
   ['CEI', /\bCEI\b/],
@@ -62,13 +63,21 @@ const EXCLUDED = [
   ['catalogue: staff handle', /Syedhamzashamim/i],
 ];
 
-// [label, regex, path regex]. Same as EXCLUDED, but only on the pages named.
-// /automations credits "our team", never a named individual (Antonio,
-// 2026-11-01). The name is still credited on /work/qualitech, which is out of
-// this rule's scope; widen the path regex to /./ to make it site-wide.
+// Owner clarification, November 30: named collaborators belong in appropriate
+// case studies with Antonio leading. The catalogue remains capability-led.
+const NO_NAMED_TEAM = /(^|\/)dist\/automations\//;
 const EXCLUDED_ON_PAGE = [
-  ['Hamza (no individual credit on /automations)', /\bHamza\b/i, /(^|\/)dist\/automations\//],
+  ['named team member (no individual credit on this page)', /\b(Hamza|Rakib|Naeem)\b/i, NO_NAMED_TEAM],
+  ['LT private correspondence or deal terms', /\b(?:milestone|deposit|invoice amount|proposal price|private email)\b|\$\s*\d|[\w.+-]+@[\w.-]+\.[a-z]{2,}/i, /(^|\/)dist\/work\/accounting-practice-website\/index\.html$/],
 ];
+
+// The owner approved only this public business name and homepage URL for this
+// case on November 30. Do not turn this into a site-wide client whitelist:
+// allow the name on its case, /work index and llms index only, and the exact
+// HTTPS public-site URL on the case only. Emails, owner names, other domains,
+// private documents and all other EXCLUDED rules still run on the raw line.
+const LT_CASE = /(^|\/)dist\/work\/accounting-practice-website\/index\.html$/;
+const LT_NAME_PAGES = /(^|\/)dist\/(?:work\/(?:accounting-practice-website\/)?index\.html|llms\.txt)$/;
 
 const SECRETS = [
   ['WAM production-style API key (64 hex)', /(?<![0-9a-fA-F])[0-9a-fA-F]{64}(?![0-9a-fA-F])/g],
@@ -79,7 +88,14 @@ function scan(text, file, problems) {
   const lines = text.split('\n');
   lines.forEach((line, i) => {
     for (const [label, re] of EXCLUDED) {
-      if (re.test(line)) problems.push(`${file}:${i + 1}: excluded content (${label})`);
+      let candidate = line;
+      if (label === 'LT Accounting' && LT_NAME_PAGES.test(file)) {
+        candidate = candidate.replace(/\bLT Accounting Services\b/g, '');
+      }
+      if (label === 'LT Accounting domain' && LT_CASE.test(file)) {
+        candidate = candidate.replace(/https:\/\/ltaccountingservices\.tax\/(?=["\s<]|$)/g, '');
+      }
+      if (re.test(candidate)) problems.push(`${file}:${i + 1}: excluded content (${label})`);
     }
     for (const [label, re, where] of EXCLUDED_ON_PAGE) {
       if (where.test(file) && re.test(line)) problems.push(`${file}:${i + 1}: excluded content (${label})`);
@@ -95,9 +111,25 @@ function scan(text, file, problems) {
 function selfTest() {
   const cases = [
     ['Our client Pierre Point Villa', /Pierre Point/],
-    ['compiled by <strong>Hamza</strong>', /Hamza/, 'dist/automations/index.html'],
-    ['built by hamza', /Hamza/, 'dist/automations/index.html'],
+    ['compiled by <strong>Hamza</strong>', /named team member/, 'dist/automations/index.html'],
+    ['built by hamza', /named team member/, 'dist/automations/index.html'],
     ['compiled by our team at 3 Stripes Technologies', null, 'dist/automations/index.html'],
+    ['<p>Rakib Hasan, UI/UX Designer</p>', null, 'dist/work/qualitech/index.html'],
+    ['Hamza Syed, automation and portal development', null, 'dist/work/qualitech/index.html'],
+    ['Delivered with my team', null, 'dist/work/qualitech/index.html'],
+    ['<li>Naeem: primary developer</li>', null, 'dist/work/sassi/index.html'],
+    ['https://ltaccountingservices.tax', /LT Accounting domain/],
+    ['LT Accounting Services', null, 'dist/work/accounting-practice-website/index.html'],
+    ['LT Accounting Services', null, 'dist/work/index.html'],
+    ['LT Accounting Services', null, 'dist/llms.txt'],
+    ['LT Accounting Services', /LT Accounting/, 'dist/automations/index.html'],
+    ['LT Accounting', /LT Accounting/, 'dist/work/accounting-practice-website/index.html'],
+    ['<a href="https://ltaccountingservices.tax/">Visit</a>', null, 'dist/work/accounting-practice-website/index.html'],
+    ['<a href="https://ltaccountingservices.tax/">Visit</a>', /LT Accounting domain/, 'dist/work/index.html'],
+    ['https://ltaccountingservices.tax/private.pdf', /LT Accounting domain/, 'dist/work/accounting-practice-website/index.html'],
+    ['private.person@ltaccountingservices.tax', /LT Accounting domain/, 'dist/work/accounting-practice-website/index.html'],
+    ['Leslie', /Leslie/, 'dist/work/accounting-practice-website/index.html'],
+    ['Deposit $1500', /LT private/, 'dist/work/accounting-practice-website/index.html'],
     ['<p>Sales rep Robin Hosein</p>', /surnames/],
     ['<a href="https://www.3stripestech.com/ttma">', /intake page/],
     ['Certified AB-620', /AB-620/],

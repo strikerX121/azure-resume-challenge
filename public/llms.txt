@@ -108,11 +108,14 @@ than independently measured.
   pagination took a core workflow from 5-10 seconds to under one, and adding a
   WAF layer dropped sustained CPU from 80-100% to 30-40%. Live in production.
 - [QT Digital, Qualitech](https://www.antoniocumberbatch.com/work/qualitech/):
-  seven isolated spreadsheets consolidated behind one Azure PostgreSQL source of
-  truth. Workflow automation is delivered and running, including quotation
-  handling, scheduled follow-up and an AI voice calling agent. The department
-  portal is built and deployed but currently inside the client review gate, not
-  an accepted production rollout.
+  Antonio-led delivery alongside Hamza on automation and portal development and
+  Rakib on design. Sales, marketing and operations automation are active. The
+  website rebuild is delivered. Voice calling, the department portal and HR
+  remain in development, not a live rollout across all departments.
+- [LT Accounting Services](https://www.antoniocumberbatch.com/work/accounting-practice-website/):
+  a five-page website for the accounting and tax practice, linking clients
+  to the practice's existing secure portal. Ongoing client-requested
+  improvements, each released and checked on the live site. Live in production.
 - [3 Stripes Tech product site](https://www.3stripestech.com): public product and
   marketing site, Next.js 15 and React 19, with a technical SEO, accessibility
   and structured-data pass. Live in production.

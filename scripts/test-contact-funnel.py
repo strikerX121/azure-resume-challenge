@@ -182,7 +182,7 @@ with sync_playwright() as p:
         # and the 12 pre-existing Footer/404/service/case-study contact paths.
         from pathlib import Path
         pages = ['/resume/', '/404.html', '/services/', '/capabilities/']
-        pages += ['/work/' + s + '/' for s in ['3-stripes-tech', 'arc-portfolio', 'esvd-dashboard', 'jimny-shop', 'qualitech', 'sassi', 'wiman-dlp']]
+        pages += ['/work/' + s + '/' for s in ['3-stripes-tech', 'accounting-practice-website', 'arc-portfolio', 'esvd-dashboard', 'jimny-shop', 'qualitech', 'sassi', 'wiman-dlp']]
         pages += ['/blog/' + f.stem + '/' for f in Path('src/content/blog').glob('*.md')]
         placements = []
         for path in pages:

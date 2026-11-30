@@ -11,6 +11,12 @@
 //   - credential and security notes from the catalogue's review section
 //   - per-flow active/inactive status (it reflects an export, not production)
 //   - the flow whose main feature is pacing bulk promotional messages
+//   - the catalogue's lead-enrichment outreach flow (#10): it has an open
+//     security finding, so its mechanics stay off the site until Antonio
+//     confirms the fix (owner decision, 30 November 2026)
+//   - the catalogue's campaign send flow (#5): its export points at a fixed
+//     test inbox, so it must not read as a live customer-facing automation
+//     (owner decision, 30 November 2026)
 //
 // scripts/check-content-policy.mjs fails the build if any known client or
 // staff identifier from the source catalogue reaches the built site.
@@ -28,14 +34,17 @@ export interface ShowcaseCategory {
   label: string;
   intro: string;
   flows: ShowcaseFlow[];
+  /** Optional link to a public case study that already discusses this work. */
+  proof?: { href: string; label: string };
 }
 
 export const CATALOGUE_STATS = {
   workflows: 21,
   categories: 5,
-  // Credit is to the team, not a named individual (Antonio, 2026-11-01).
-  // check-content-policy.mjs fails the build if an individual name returns.
-  compiledBy: 'our team at 3 Stripes Technologies',
+  // Credit is to the team, never a named individual (Antonio, 2026-11-01,
+  // reconfirmed 2026-11-30). check-content-policy.mjs fails the build if an
+  // individual name returns.
+  compiledBy: 'my team at 3 Stripes Technologies',
   compiled: 'October 2026',
 };
 
@@ -44,6 +53,8 @@ export const SHOWCASE: ShowcaseCategory[] = [
     id: 'sales',
     label: 'Sales and quotations',
     intro: 'Quotes that go quiet are revenue that goes quiet. These flows keep every open quote moving without a rep having to remember it.',
+    // Qualitech's own public case page already describes this sales work.
+    proof: { href: '/work/qualitech', label: 'See this in the Qualitech case study' },
     flows: [
       {
         title: 'Quotation follow-up sequence',
@@ -63,20 +74,13 @@ export const SHOWCASE: ShowcaseCategory[] = [
   },
   {
     id: 'marketing',
-    label: 'Marketing, social and lead generation',
-    intro: 'Campaigns run from a sheet the marketing team already understands. The automation does the sending, threading and bookkeeping.',
+    label: 'Marketing follow-up and social publishing',
+    intro: 'Follow-up and publishing run from a sheet the marketing team already understands. The automation does the threading, reply reading and bookkeeping, and a person takes over when a prospect is interested.',
     flows: [
       {
-        title: 'Personalised campaign emails',
-        forWho: 'A distributor marketing to local and regional customer lists',
-        what: 'When a campaign row is switched on, writes a personalised email for each contact, attaches campaign imagery, sends to the right list and records every send.',
-        trigger: 'Campaign row updated',
-        stack: ['n8n', 'Google Sheets', 'Google Drive', 'OpenAI', 'Gmail'],
-      },
-      {
-        title: 'Campaign follow-up and interest detection',
-        forWho: 'The same marketing team',
-        what: 'Follows up in-thread with contacts who did not reply, reads the replies that do come in, detects genuine interest and responds while copying the marketing officer.',
+        title: 'AI-personalised follow-up with human handoff',
+        forWho: 'A B2B marketing team working regional customer lists',
+        what: 'Follows up in-thread with contacts who did not reply, reads the replies that do come in, detects genuine interest and responds while copying the marketing officer, who takes the conversation from there.',
         trigger: 'Schedule and new email',
         stack: ['n8n', 'Gmail', 'Google Sheets', 'OpenAI'],
       },
@@ -86,13 +90,6 @@ export const SHOWCASE: ShowcaseCategory[] = [
         what: 'Publishes posts at their scheduled time, as text, a single image or an Instagram carousel, pulling images from Drive and marking each row done.',
         trigger: 'Daily and hourly schedules',
         stack: ['n8n', 'LinkedIn', 'Meta Graph API', 'Cloudinary', 'Google Drive'],
-      },
-      {
-        title: 'Decision-maker lead enrichment',
-        forWho: 'A B2B team working a target account list',
-        what: 'Takes a list of organisations, finds the decision-makers and their business email addresses through enrichment services, and writes clean contacts back to the list.',
-        trigger: 'On demand',
-        stack: ['n8n', 'Apollo.io', 'Hunter.io', 'Apify', 'Google Sheets'],
       },
     ],
   },
@@ -203,7 +200,7 @@ export const IDEAS: IdeaGroup[] = [
     ideas: [
       { title: 'Quote follow-up on a fixed cadence', replaces: 'Quotes that quietly expire' },
       { title: 'Reply triage that alerts the right person', replaces: 'Hot replies sitting in a shared inbox' },
-      { title: 'Lead enrichment from a target account list', replaces: 'Hours of manual prospect research' },
+      { title: 'In-thread follow-up when a prospect goes quiet', replaces: 'Chase-up lists kept by hand' },
     ],
   },
   {
