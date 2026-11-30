@@ -31,7 +31,12 @@ export const CASE_STUDIES: Record<string, InternalLink> = {
   qualitech: {
     href: '/work/qualitech',
     label: 'QT Digital, Qualitech',
-    blurb: 'Seven isolated spreadsheets consolidated into one database, with automation across five departments.',
+    blurb: 'Active sales, marketing and operations automation, with voice, portal and HR workstreams in development.',
+  },
+  accountingSite: {
+    href: '/work/accounting-practice-website',
+    label: 'LT Accounting Services',
+    blurb: 'A five-page practice website, kept current through client-requested improvements released and checked live.',
   },
   wiman: {
     href: '/work/wiman-dlp',

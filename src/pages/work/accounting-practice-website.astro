@@ -1,0 +1,161 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+import WorkSchema from '../../components/WorkSchema.astro';
+import CaseStudyLinks from '../../components/CaseStudyLinks.astro';
+import { CASE_STUDIES } from '../../data/internal-links';
+
+// Small accounting and tax practice website, ongoing client-requested
+// improvements. Facts come from the governing client note in the vault and
+// cover only requests released and verified on the live site.
+//
+// Owner approved public business attribution and a public homepage capture
+// on 30 November 2026. Keep private correspondence and customer data out.
+// Retain the existing route so links and the original preview stay coherent.
+
+const description = 'A five-page website for LT Accounting Services, with ongoing client-requested improvements: client reviews, a client-controlled homepage notice, a clearer tax checklist, portal terms and precise credential wording.';
+
+const workstreams = [
+  {
+    name: 'Client reviews section',
+    desc: 'Reviews supplied by the practice, published word for word under the reviewers\' own abbreviated names, in a section placed ahead of the homepage contact call to action. A second design pass refined the cards, quotation marks and spacing to match the site\'s green brand.',
+    tags: ['Next.js', 'Accessible markup', 'Browser tests'],
+  },
+  {
+    name: 'Homepage notice the client controls',
+    desc: 'The practice switches its homepage notice on or off, and edits the message, from a shared spreadsheet. A scheduled check rebuilds the site only when the notice actually changes, and keeps the live banner if the sheet cannot be read. The banner was also made more prominent, with clearance under the header on desktop and phone.',
+    tags: ['Google Sheets', 'GitHub Actions', 'Static rebuild'],
+  },
+  {
+    name: 'Tax checklist heading hierarchy',
+    desc: 'Clearer, bolder category headings with indented subsections on the interactive tax preparation checklist, keeping every original item, saved progress and the printable PDF behaviour intact.',
+    tags: ['Information hierarchy', 'Regression tests'],
+  },
+  {
+    name: 'Terms of Service in the Client Centre',
+    desc: 'The tax software provider\'s Terms of Service now sits alongside the secure client portal sign-in in the Client Centre, opening in a new tab.',
+    tags: ['Content update', 'Link integration'],
+  },
+  {
+    name: 'Qualification wording',
+    desc: 'Credential copy updated, at the practice\'s request, so it describes participation in the Annual Filing Season Program precisely.',
+    tags: ['Content accuracy'],
+  },
+];
+---
+
+<BaseLayout
+  title="LT Accounting Services | Website Case Study"
+  description={description}
+  ogImage="/images/work/lt-accounting-home-desktop.jpg"
+>
+
+  <WorkSchema
+    name="LT Accounting Services Website"
+    description={description}
+    path="/work/accounting-practice-website"
+    breadcrumbLabel="LT Accounting Services"
+    creator={{ '@type': 'Person', name: 'Antonio Cumberbatch', url: 'https://www.antoniocumberbatch.com' }}
+    about={['Small Business Website', 'Static Site Hosting', 'Content Operations', 'Accessibility', 'Iterative Delivery']}
+  />
+
+  <section style="padding:4rem 1.5rem 2rem;">
+    <div style="max-width:900px;margin:0 auto;">
+      <a href="/work" style="font-size:0.875rem;color:var(--color-text-muted);text-decoration:none;display:inline-flex;align-items:center;gap:0.375rem;margin-bottom:1.5rem;">&larr; All Work</a>
+      <div class="prose case-intro">
+        <p style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-accent);margin:0 0 0.75rem;">Small Business Website&nbsp;&middot; Static Hosting&nbsp;&middot; Ongoing Care</p>
+        <h1 style="font-family:var(--font-display);font-size:clamp(2rem,5vw,3.25rem);font-weight:800;line-height:1.2;margin:0 0 1rem;">LT Accounting Services</h1>
+        <p>LT Accounting Services needed a clear, trustworthy website: what the practice offers, who they are, what to bring at tax time and a simple route into the secure client portal they already use.</p>
+        <p><strong>Antonio-led, team-delivered client work.</strong> I own scope, approvals and the client relationship. Delivered with my team: design, development and release verification. Since launch, the work has continued as small, client-requested improvements, each one built, tested, released and checked on the live site.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:0 1.5rem 2.5rem;">
+    <figure style="max-width:900px;margin:0 auto;">
+      <picture>
+        <source media="(max-width:640px)" srcset="/images/work/lt-accounting-home-phone.webp" width="390" height="1100" type="image/webp" />
+        <img src="/images/work/lt-accounting-home-desktop.jpg" alt="LT Accounting Services public homepage, showing the client-editable tax checklist notice and green tax and accounting introduction." width="1200" height="833" loading="eager" decoding="async" style="display:block;width:100%;height:auto;border:1px solid var(--color-border);border-radius:14px;" />
+      </picture>
+      <figcaption style="font-size:0.8125rem;color:var(--color-text-muted);line-height:1.6;margin-top:0.875rem;">Screenshot of the public homepage, captured November 30, 2026. The phone-sized capture appears on small screens. Actual site, not a mockup.
+        <a href="https://ltaccountingservices.tax/" target="_blank" rel="noopener noreferrer" class="text-link" style="display:block;margin-top:0.375rem;">Visit LT Accounting Services &rarr;</a>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- STATS -->
+  <section style="padding:0 1.5rem 2.5rem;">
+    <div class="reveal" style="max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;">
+      {[['5', 'Website pages'], ['Static', 'No taxpayer data hosted'], ['Editable', 'Client-controlled notice'], ['Ongoing', 'Requested improvements']].map(([val, label]) => (
+        <div style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:8px;padding:1rem;text-align:center;">
+          <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;color:var(--color-accent);">{val}</div>
+          <div style="font-size:0.8125rem;color:var(--color-text-muted);margin-top:0.25rem;">{label}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section style="padding:0 1.5rem 3rem;">
+    <div class="prose" style="max-width:900px;margin:0 auto;">
+      <h2>At a glance</h2>
+      <p>A five-page marketing website: Home, Services, About, Client Centre and Contact. Client Login sends clients to the practice's existing secure portal from its tax software provider, so no taxpayer data, login or database lives on this site. It is a static build on low-cost static hosting.</p>
+      <h2>The shape of the work</h2>
+      <p>Most of the value in a small practice's website comes after launch. The practice sends requests in plain language: add the reviews clients have sent in, make the notice harder to miss, make the checklist easier to scan. Each request is scoped against what was actually asked, built and tested locally, reviewed, released and then checked on the live site before the practice hears it is done.</p>
+    </div>
+  </section>
+
+  <!-- WHAT WAS DELIVERED -->
+  <section style="padding:0 1.5rem 3rem;">
+    <div style="max-width:900px;margin:0 auto;">
+      <div class="reveal" style="margin-bottom:1.5rem;">
+        <h2 style="font-family:var(--font-display);font-size:1.625rem;font-weight:800;margin:0;">Recent client-requested improvements</h2>
+      </div>
+      <div class="workstream-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:1rem;">
+        {workstreams.map(w => (
+          <div class="card-lift reveal" style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:12px;padding:1.5rem;display:flex;flex-direction:column;gap:0.75rem;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
+              <h3 style="font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--color-text);margin:0;">{w.name}</h3>
+              <span style="font-size:0.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;padding:0.1875rem 0.625rem;border-radius:100px;max-width:100%;background:rgba(34,197,94,0.12);color:#4ade80;border:1px solid rgba(34,197,94,0.25);">Live</span>
+            </div>
+            <p style="font-size:0.9rem;color:var(--color-text-muted);line-height:1.65;margin:0;flex:1;">{w.desc}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.375rem;padding-top:0.25rem;border-top:1px solid var(--color-border);">
+              {w.tags.map(tag => (
+                <span style="font-family:var(--font-mono);font-size:0.75rem;background:var(--color-surface-2);color:var(--color-text-muted);padding:0.1875rem 0.5rem;border-radius:4px;">{tag}</span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:0 1.5rem 4rem;">
+    <div class="prose" style="max-width:900px;margin:0 auto;">
+      <h2>What this work demonstrates</h2>
+      <p>A small professional practice does not need a custom platform. It needs a site that says the right things clearly, connects to the tools it already pays for, and can be adjusted quickly when the practice asks. The notice the client edits from a spreadsheet is a good example: the practice changes its own message without waiting on anyone, and the site stays static.</p>
+      <p>If your practice needs something similar, or an existing site that keeps up with your requests, let's talk.</p>
+    </div>
+  </section>
+
+  <section style="background:var(--color-surface);border-top:1px solid var(--color-border);padding:4rem 1.5rem;">
+    <div style="max-width:900px;margin:0 auto;text-align:center;">
+      <h2 style="font-family:var(--font-display);font-size:1.875rem;font-weight:800;margin-bottom:1rem;">Need a website for your practice?</h2>
+      <p style="color:var(--color-text-muted);margin-bottom:1.75rem;max-width:520px;margin-left:auto;margin-right:auto;">Tell me what your clients need to find, which tools you already use, and what you want to be able to change yourself.</p>
+      <a href="/contact" data-track="project_enquiry_intent" data-track-context="work-accounting-practice-website-cta" style="background:var(--color-accent-strong);color:#fff;padding:0.8125rem 1.75rem;border-radius:8px;font-weight:600;text-decoration:none;font-size:0.9375rem;display:inline-block;transition:background 0.2s;" onmouseover="this.style.background='var(--color-accent-strong-hover)'" onmouseout="this.style.background='var(--color-accent-strong)'">
+        Discuss a practice website
+      </a>
+    </div>
+  </section>
+
+  <CaseStudyLinks related={[CASE_STUDIES.qualitech, CASE_STUDIES.sassi]} />
+
+</BaseLayout>
+
+<style>
+  /* Same collapse as the Qualitech grid: a 380px track cannot fit a 360px viewport. */
+  @media (max-width: 640px) {
+    .workstream-grid {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+  }
+</style>

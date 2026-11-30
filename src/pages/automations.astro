@@ -18,7 +18,7 @@ const flowCount = SHOWCASE.reduce((n, c) => n + c.flows.length, 0);
       <p class="reveal-immediate" style="font-size:0.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--color-accent);margin-bottom:0.5rem;">Automation catalogue</p>
       <h1 class="reveal-immediate" style="font-family:var(--font-display);font-size:clamp(2rem,5vw,3rem);font-weight:800;margin-bottom:1rem;max-width:820px;text-wrap:balance;">Automations we have actually built, and the ones your business could run next.</h1>
       <p class="reveal-immediate" style="font-size:1.0625rem;color:var(--color-text-muted);max-width:680px;line-height:1.7;margin:0;">
-        These are real workflows from the 3 Stripes Technologies automation practice, built on n8n for teams in sales, distribution, healthcare, logistics and professional services. Client details are removed; what each flow does is not.
+        These are real workflows from the 3 Stripes Technologies automation practice, built on n8n for teams in sales, distribution, healthcare, logistics and professional services. Client details are removed; what each flow does is not. If you want something similar built for your team, this is the proof and the path to start.
       </p>
 
       <div class="reveal-immediate auto-stats" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:2.25rem;max-width:720px;">
@@ -38,12 +38,13 @@ const flowCount = SHOWCASE.reduce((n, c) => n + c.flows.length, 0);
 
   <CoverBanner name="automations" maxWidth="1200px" />
 
-  <!-- CREDIT -->
+  <!-- HOW IT GETS BUILT -->
   <section style="padding:0 1.5rem 1.5rem;">
-    <div class="reveal-immediate" style="max-width:1200px;margin:0 auto;background:rgba(255,107,43,0.06);border:1px solid rgba(255,107,43,0.15);border-radius:12px;padding:1.25rem 1.5rem;">
-      <p style="font-size:0.9375rem;color:var(--color-text);line-height:1.7;margin:0;">
-        <strong>Credit where it is due.</strong> This catalogue was compiled by {CATALOGUE_STATS.compiledBy}, who build and maintain much of the work in it. I set the architecture and scope; our team turns it into workflows that run.
+    <div class="reveal-immediate auto-credit" style="max-width:1200px;margin:0 auto;background:rgba(255,107,43,0.06);border:1px solid rgba(255,107,43,0.15);border-radius:12px;padding:1.25rem 1.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 1.5rem;">
+      <p style="font-size:0.9375rem;color:var(--color-text);line-height:1.7;margin:0;flex:1 1 420px;">
+        <strong>How this work gets built.</strong> I scope and architect each automation and deliver it alongside {CATALOGUE_STATS.compiledBy}. These are capability examples, not a live-instance status report. Current delivery status is stated in the relevant case study.
       </p>
+      <a href="/contact/" data-track="project_enquiry_intent" data-track-context="automations-intro" class="btn btn-primary" style="flex:0 0 auto;">Discuss an automation</a>
     </div>
   </section>
 
@@ -65,6 +66,9 @@ const flowCount = SHOWCASE.reduce((n, c) => n + c.flows.length, 0);
           <p style="font-size:0.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--color-accent);margin:0 0 0.375rem;">{String(i + 1).padStart(2, '0')}&nbsp;&middot; {cat.flows.length} {cat.flows.length === 1 ? 'workflow' : 'workflows'}</p>
           <h2 style="font-family:var(--font-display);font-size:1.75rem;font-weight:800;margin:0 0 0.5rem;">{cat.label}</h2>
           <p style="font-size:0.9375rem;color:var(--color-text-muted);line-height:1.7;margin:0;">{cat.intro}</p>
+          {cat.proof && (
+            <a href={cat.proof.href} class="text-link" style="display:inline-block;font-size:0.9375rem;margin-top:0.75rem;">{cat.proof.label} <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          )}
         </div>
         <div class={`flow-grid flow-grid-${cat.flows.length === 1 ? 1 : cat.flows.length <= 2 || cat.flows.length === 4 ? 2 : 3}`}>
           {cat.flows.map(f => (
