@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
+import { continuingLearning } from '../data/continuing-learning';
 
 const stats = [
   { value: '11+', label: 'Years Experience' },
@@ -196,6 +197,24 @@ const aboutSchema = {
           </div>
         ))}
       </div>
+    </div>
+  </section>
+
+  <!-- Course completions are separate from professional certifications above. -->
+  <section id="continuing-learning" aria-labelledby="continuing-learning-heading" style="padding:3.5rem 1.5rem;">
+    <div style="max-width:1200px;margin:0 auto;">
+      <h2 id="continuing-learning-heading" style="font-family:var(--font-display);font-size:1.75rem;font-weight:700;margin-bottom:0.75rem;">Courses &amp; Continuing Learning</h2>
+      <p style="font-size:0.9375rem;color:var(--color-text-muted);line-height:1.7;max-width:680px;margin-bottom:1.5rem;">Selected course completions from my ongoing learning, separate from the professional certifications above.</p>
+      <ul style="list-style:none;padding:0;margin:0;display:grid;gap:1rem;">
+        {continuingLearning.map(course => (
+          <li style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:10px;padding:1.5rem;min-width:0;">
+            <p style="font-size:0.75rem;font-weight:600;color:var(--color-text-muted);margin:0 0 0.5rem;">{course.type}</p>
+            <h3 style="font-family:var(--font-display);font-size:1.125rem;font-weight:700;line-height:1.5;margin:0 0 0.5rem;">{course.title}</h3>
+            <p style="font-size:0.9375rem;color:var(--color-text-muted);line-height:1.7;margin:0 0 0.75rem;">{course.issuer}<br />Completed <time datetime={course.awardedOn}>{course.awardedLabel}</time></p>
+            <a href={course.verificationUrl} target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;min-height:44px;color:var(--color-accent);font-size:0.9375rem;font-weight:600;">Verify certificate<span class="sr-only"> (opens in a new tab)</span><span aria-hidden="true">&nbsp;&nearr;</span></a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
