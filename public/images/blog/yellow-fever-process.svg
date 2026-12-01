@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+<title>Two stops, then collection</title><desc>Original abstract process illustration: a local vaccine card, an application folder and a collection marker. Not a geographic map or building photograph.</desc>
+<defs><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" stroke="#263350" stroke-opacity=".4"/></pattern><radialGradient id="glow"><stop stop-color="#263e65"/><stop offset="1" stop-color="#0f1624"/></radialGradient></defs>
+<rect width="1200" height="630" fill="#0f1624"/><ellipse cx="600" cy="330" rx="680" ry="380" fill="url(#glow)"/><rect width="1200" height="630" fill="url(#grid)"/>
+<path d="M260 350H570Q600 350 600 320V290Q600 260 630 260H930" stroke="#ff6b2b" stroke-width="3" stroke-dasharray="7 10"/>
+<g transform="translate(170 206) rotate(-8 100 80)"><rect width="202" height="148" rx="12" fill="#1c2840" stroke="#8fa4c8" stroke-width="2"/><path d="M30 35H172M30 75H115M30 100H150" stroke="#8fa4c8" stroke-width="4" stroke-linecap="round"/><rect x="145" y="78" width="29" height="29" rx="5" fill="#ff6b2b"/><path d="m151 92 6 6 11-13" stroke="#0f1624" stroke-width="3"/></g>
+<g transform="translate(500 203)"><path d="M0 28V10Q0 0 10 0H64L83 23H184Q194 23 194 33V157Q194 167 184 167H10Q0 167 0 157Z" fill="#1c2840" stroke="#8fa4c8" stroke-width="2"/><path d="M36 71H154M36 96H125M36 121H142" stroke="#8fa4c8" stroke-width="4" stroke-linecap="round"/></g>
+<g transform="translate(927 260)"><circle r="59" fill="#1c2840" stroke="#ff6b2b" stroke-width="2"/><path d="M0-29V0L20 14" stroke="#ff6b2b" stroke-width="5" stroke-linecap="round"/><circle r="78" stroke="#ff6b2b" stroke-opacity=".18" stroke-dasharray="4 8"/></g>
+<g font-family="Arial,sans-serif" font-size="15" letter-spacing="2" fill="#8fa4c8"><text x="190" y="425">01 / LOCAL CARD</text><text x="510" y="425">02 / APPLICATION</text><text x="846" y="425" fill="#ff6b2b">03 / COLLECTION</text></g>
+</svg>

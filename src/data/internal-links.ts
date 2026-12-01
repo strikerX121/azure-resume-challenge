@@ -95,6 +95,9 @@ export function relatedPosts<
 
   const scored = all
     .filter((p) => postSlug(p) !== currentSlug)
+    // Personal travel posts are not topical reading for technical posts, so they
+    // are only recommended from other travel posts.
+    .filter((p) => p.data.category !== 'Travel' || current.data.category === 'Travel')
     .map((p) => {
       let score = 0;
       if (p.data.category === current.data.category) score += 3;

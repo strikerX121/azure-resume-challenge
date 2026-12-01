@@ -11,6 +11,7 @@ interface Props {
   canonicalUrl?: string;
   isHomepage?: boolean;
   isBlogPost?: boolean;
+  articleHeadline?: string;
   pubDate?: string;
 }
 
@@ -22,6 +23,7 @@ const {
   canonicalUrl,
   isHomepage = false,
   isBlogPost = false,
+  articleHeadline,
   pubDate,
 } = Astro.props;
 
@@ -97,7 +99,7 @@ const websiteSchema = {
 const articleSchema = isBlogPost ? {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: title,
+  headline: articleHeadline ?? title,
   description: description,
   author: { '@type': 'Person', name: 'Antonio Cumberbatch' },
   datePublished: pubDate,
