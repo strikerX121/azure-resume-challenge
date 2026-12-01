@@ -106,7 +106,7 @@ function cardSrcset(image?: string) {
             <p style="font-size:0.9375rem;color:var(--color-text-muted);line-height:1.7;margin:0 0 1.5rem;flex:1;">{featuredPost.data.description}</p>
             <div style="display:flex;align-items:center;justify-content:space-between;">
               <time style="font-size:0.8125rem;color:var(--color-text-muted);">
-                {new Date(featuredPost.data.pubDate).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
+                {new Date(featuredPost.data.pubDate).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}
               </time>
               <span style="font-size:0.875rem;font-weight:600;color:var(--color-accent);">Read &rarr;</span>
             </div>
@@ -120,7 +120,7 @@ function cardSrcset(image?: string) {
   <section style="padding:0 1.5rem 6rem;">
     <div style="max-width:1200px;margin:0 auto;">
       {remainingPosts.length > 0 && (
-        <div id="post-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem;">
+        <div id="post-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:1.5rem;">
           {remainingPosts.map(post => (
             <a
               href={`/blog/${postSlug(post)}`}
@@ -161,7 +161,7 @@ function cardSrcset(image?: string) {
                     <span style="font-size:0.75rem;color:var(--color-text-muted);">{readTime(post.body)} min read</span>
                     <span style="color:var(--color-border);">&middot;</span>
                     <time style="font-size:0.75rem;color:var(--color-text-muted);">
-                      {new Date(post.data.pubDate).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
+                      {new Date(post.data.pubDate).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}
                     </time>
                   </div>
                   <span style="font-size:0.8125rem;font-weight:600;color:var(--color-accent);">Read &rarr;</span>
