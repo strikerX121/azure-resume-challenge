@@ -56,7 +56,11 @@ class CatalogueExpansion(unittest.TestCase):
         p = Page(route)
         html = raw(route)
         self.assertNotRegex(html, TEAM_NAMES)
-        self.assertNotRegex(html, PRIVATE_IDENTIFIERS)
+        # Owner-confirmed December 3, 2026: exact approved attribution, once, as
+        # the testimonial figcaption only. No other private identifier allowed.
+        approved = re.compile(r'(<figcaption\b[^>]*>)Leslie Thomas, LT Accounting Services(</figcaption>)')
+        self.assertEqual(len(approved.findall(html)), 1)
+        self.assertNotRegex(approved.sub(r'\1\2', html), PRIVATE_IDENTIFIERS)
         self.assertIn('LT Accounting Services', p.visible)
         for text in ['Client reviews section', 'Homepage notice the client controls', 'Tax checklist heading hierarchy',
                      'Terms of Service in the Client Centre', 'Qualification wording', 'Annual Filing Season Program',
