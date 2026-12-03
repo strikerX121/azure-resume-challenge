@@ -3,6 +3,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
 import WorkSchema from '../../components/WorkSchema.astro';
 import CaseStudyLinks from '../../components/CaseStudyLinks.astro';
+import ClientTestimonial from '../../components/ClientTestimonial.astro';
+import { ltAccountingTestimonial } from '../../data/lt-accounting-testimonial.mjs';
 import { CASE_STUDIES } from '../../data/internal-links';
 
 // Small accounting and tax practice website, ongoing client-requested
@@ -18,7 +20,7 @@ const description = 'A five-page website for LT Accounting Services, with ongoin
 const workstreams = [
   {
     name: 'Client reviews section',
-    desc: 'Reviews supplied by the practice, published word for word under the reviewers\' own abbreviated names, in a section placed ahead of the homepage contact call to action. A second design pass refined the cards, quotation marks and spacing to match the site\'s green brand.',
+    desc: 'Three reviews supplied by the practice, published word for word under the supplied reviewer names, in a section placed ahead of the homepage contact call to action. A second design pass refined the cards, quotation marks and spacing to match the site\'s green brand.',
     tags: ['Next.js', 'Accessible markup', 'Browser tests'],
   },
   {
@@ -63,7 +65,7 @@ const workstreams = [
     <div style="max-width:900px;margin:0 auto;">
       <a href="/work" style="font-size:0.875rem;color:var(--color-text-muted);text-decoration:none;display:inline-flex;align-items:center;gap:0.375rem;margin-bottom:1.5rem;">&larr; All Work</a>
       <div class="prose case-intro">
-        <p style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-accent);margin:0 0 0.75rem;">Small Business Website&nbsp;&middot; Static Hosting&nbsp;&middot; Ongoing Care</p>
+        <p style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-accent);margin:0 0 0.75rem;">Small Business Website&nbsp;&middot; Static Hosting&nbsp;&middot; Website Delivery</p>
         <h1 style="font-family:var(--font-display);font-size:clamp(2rem,5vw,3.25rem);font-weight:800;line-height:1.2;margin:0 0 1rem;">LT Accounting Services</h1>
         <p>LT Accounting Services needed a clear, trustworthy website: what the practice offers, who they are, what to bring at tax time and a simple route into the secure client portal they already use.</p>
         <p><strong>Antonio-led, team-delivered client work.</strong> I own scope, approvals and the client relationship. Delivered with my team: design, development and release verification. Since launch, the work has continued as small, client-requested improvements, each one built, tested, released and checked on the live site.</p>
@@ -77,7 +79,7 @@ const workstreams = [
         <source media="(max-width:640px)" srcset="/images/work/lt-accounting-home-phone.webp" width="390" height="1100" type="image/webp" />
         <img src="/images/work/lt-accounting-home-desktop.jpg" alt="LT Accounting Services public homepage, showing the client-editable tax checklist notice and green tax and accounting introduction." width="1200" height="833" loading="eager" decoding="async" style="display:block;width:100%;height:auto;border:1px solid var(--color-border);border-radius:14px;" />
       </picture>
-      <figcaption style="font-size:0.8125rem;color:var(--color-text-muted);line-height:1.6;margin-top:0.875rem;">Screenshot of the public homepage, captured November 30, 2026. The phone-sized capture appears on small screens. Actual site, not a mockup.
+      <figcaption style="font-size:0.8125rem;color:var(--color-text-muted);line-height:1.6;margin-top:0.875rem;">Screenshot of the public homepage, captured December 2, 2026. The phone-sized capture appears on small screens. Actual site, not a mockup.
         <a href="https://ltaccountingservices.tax/" target="_blank" rel="noopener noreferrer" class="text-link" style="display:block;margin-top:0.375rem;">Visit LT Accounting Services &rarr;</a>
       </figcaption>
     </figure>
@@ -86,7 +88,7 @@ const workstreams = [
   <!-- STATS -->
   <section style="padding:0 1.5rem 2.5rem;">
     <div class="reveal" style="max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;">
-      {[['5', 'Website pages'], ['Static', 'No taxpayer data hosted'], ['Editable', 'Client-controlled notice'], ['Ongoing', 'Requested improvements']].map(([val, label]) => (
+      {[['5', 'Website pages'], ['Static', 'No taxpayer data hosted'], ['Editable', 'Client-controlled notice'], ['3', 'Published practice reviews']].map(([val, label]) => (
         <div style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:8px;padding:1rem;text-align:center;">
           <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;color:var(--color-accent);">{val}</div>
           <div style="font-size:0.8125rem;color:var(--color-text-muted);margin-top:0.25rem;">{label}</div>
@@ -97,8 +99,11 @@ const workstreams = [
 
   <section style="padding:0 1.5rem 3rem;">
     <div class="prose" style="max-width:900px;margin:0 auto;">
-      <h2>At a glance</h2>
+      <h2>The published delivery</h2>
       <p>A five-page marketing website: Home, Services, About, Client Centre and Contact. Client Login sends clients to the practice's existing secure portal from its tax software provider, so no taxpayer data, login or database lives on this site. It is a static build on low-cost static hosting.</p>
+      <h2>Walkthrough and remaining work</h2>
+      <p>At the December 2, 2026 client walkthrough, we covered the spreadsheet controls for the homepage notice, its weekly update cadence and the existing secure portal. The client confirmed the recent wording changes had been made and gave positive feedback on the website.</p>
+      <p><strong>The website is live; project closeout is still in progress.</strong> Stripe payment integration is still pending, along with a small increase to the moving banner text size requested during the walkthrough. A follow-up walkthrough using the client's own tax return is planned for January.</p>
       <h2>The shape of the work</h2>
       <p>Most of the value in a small practice's website comes after launch. The practice sends requests in plain language: add the reviews clients have sent in, make the notice harder to miss, make the checklist easier to scan. Each request is scoped against what was actually asked, built and tested locally, reviewed, released and then checked on the live site before the practice hears it is done.</p>
     </div>
@@ -128,6 +133,8 @@ const workstreams = [
       </div>
     </div>
   </section>
+
+  <ClientTestimonial testimonial={ltAccountingTestimonial} />
 
   <section style="padding:0 1.5rem 4rem;">
     <div class="prose" style="max-width:900px;margin:0 auto;">
