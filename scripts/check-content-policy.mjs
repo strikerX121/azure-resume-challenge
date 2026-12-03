@@ -78,6 +78,11 @@ const EXCLUDED_ON_PAGE = [
 // private documents and all other EXCLUDED rules still run on the raw line.
 const LT_CASE = /(^|\/)dist\/work\/accounting-practice-website\/index\.html$/;
 const LT_NAME_PAGES = /(^|\/)dist\/(?:work\/(?:accounting-practice-website\/)?index\.html|llms\.txt)$/;
+// Owner confirmed on December 3, 2026 that the client is fine with her
+// testimonial being published, attributed exactly as below. Allow only that
+// exact attribution, only as the whole figcaption, only on the LT case page.
+// Her name anywhere else, on any page, still fails.
+const LT_APPROVED_ATTRIBUTION = /(<figcaption\b[^>]*>)Leslie Thomas, LT Accounting Services(<\/figcaption>)/g;
 
 const SECRETS = [
   ['WAM production-style API key (64 hex)', /(?<![0-9a-fA-F])[0-9a-fA-F]{64}(?![0-9a-fA-F])/g],
@@ -91,6 +96,9 @@ function scan(text, file, problems) {
       let candidate = line;
       if (label === 'LT Accounting' && LT_NAME_PAGES.test(file)) {
         candidate = candidate.replace(/\bLT Accounting Services\b/g, '');
+      }
+      if (label === 'Leslie' && LT_CASE.test(file)) {
+        candidate = candidate.replace(LT_APPROVED_ATTRIBUTION, '$1$2');
       }
       if (label === 'LT Accounting domain' && LT_CASE.test(file)) {
         candidate = candidate.replace(/https:\/\/ltaccountingservices\.tax\/(?=["\s<]|$)/g, '');
@@ -129,6 +137,11 @@ function selfTest() {
     ['https://ltaccountingservices.tax/private.pdf', /LT Accounting domain/, 'dist/work/accounting-practice-website/index.html'],
     ['private.person@ltaccountingservices.tax', /LT Accounting domain/, 'dist/work/accounting-practice-website/index.html'],
     ['Leslie', /Leslie/, 'dist/work/accounting-practice-website/index.html'],
+    ['<figcaption style="x">Leslie Thomas, LT Accounting Services</figcaption>', null, 'dist/work/accounting-practice-website/index.html'],
+    ['<figcaption style="x">Leslie Thomas, LT Accounting Services</figcaption>', /Leslie/, 'dist/work/index.html'],
+    ['<p>Leslie Thomas, LT Accounting Services</p>', /Leslie/, 'dist/work/accounting-practice-website/index.html'],
+    ['<figcaption>Leslie Thomas, LT Accounting Services</figcaption><p>Leslie</p>', /Leslie/, 'dist/work/accounting-practice-website/index.html'],
+    ['<figcaption>Leslie, LT Accounting Services</figcaption>', /Leslie/, 'dist/work/accounting-practice-website/index.html'],
     ['Deposit $1500', /LT private/, 'dist/work/accounting-practice-website/index.html'],
     ['<p>Sales rep Robin Hosein</p>', /surnames/],
     ['<a href="https://www.3stripestech.com/ttma">', /intake page/],

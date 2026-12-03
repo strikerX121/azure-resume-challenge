@@ -5,9 +5,12 @@ import { canPublishTestimonial, ltAccountingTestimonial } from '../src/data/lt-a
 
 // Synthetic validation tokens, NOT a client quotation or proposed testimonial.
 const fixture = {permission:'approved', wording:'exact-source', sourceReference:'TEST-ONLY', attribution:'TEST-ONLY', paragraphs:['TEST-ONLY']};
-test('actual testimonial remains unpublished', () => {
-  assert.equal(ltAccountingTestimonial, null);
-  assert.equal(canPublishTestimonial(ltAccountingTestimonial), false);
+test('owner-approved testimonial is the exact reviewed excerpt and attribution only', () => {
+  assert.equal(canPublishTestimonial(ltAccountingTestimonial), true);
+  assert.deepEqual(ltAccountingTestimonial.paragraphs, ["I'm so proud of our website."]);
+  assert.equal(ltAccountingTestimonial.attribution, 'Leslie Thomas, LT Accounting Services');
+  assert.equal(ltAccountingTestimonial.permission, 'approved');
+  assert.equal(ltAccountingTestimonial.wording, 'exact-source');
 });
 test('publication requires exact wording, source and explicit permission', () => {
   assert.equal(canPublishTestimonial(fixture), true);
@@ -32,16 +35,20 @@ test('component escapes source text and does not invent ratings or attribution',
   assert.ok(!component.includes('set:html'));
   assert.ok(!component.includes('ReviewRating'));
 });
-test('emitted case study contains no placeholder or unverified closeout', () => {
-  const html = readFileSync(new URL('../dist/work/accounting-practice-website/index.html', import.meta.url), 'utf8');
+test('emitted case study contains the approved quote once and no placeholder or unverified closeout', () => {
+  const raw = readFileSync(new URL('../dist/work/accounting-practice-website/index.html', import.meta.url), 'utf8');
+  const html = raw.replace(/&#39;|&#x27;|&apos;/g, "'");
+  assert.equal(html.split("I'm so proud of our website.").length - 1, 1);
+  assert.equal(html.split('Leslie Thomas, LT Accounting Services').length - 1, 1);
+  assert.equal(html.split('id="client-feedback-heading"').length - 1, 1);
   assert.ok(html.includes('The published delivery'));
   assert.ok(html.includes('Three reviews supplied by the practice'));
   assert.ok(html.includes('December 2, 2026'));
   assert.ok(html.includes('Stripe payment integration is still pending'));
   assert.ok(html.includes('closeout is still in progress'));
   assert.ok(html.includes('small increase to the moving banner text size'));
-  assert.ok(!html.includes("I'm so proud of our website."));
   assert.ok(!html.includes('I am very happy.'));
-  assert.ok(!html.includes('client-feedback-heading'));
+  assert.ok(!html.includes('nicest website'));
+  assert.ok(!/private review|permission pending|not approved for public use|00:00:03|walkthrough transcript/i.test(html));
   assert.ok(!/TEST-ONLY|sourceReference|fully closed|fully paid|accepted by|handover complete/i.test(html));
 });
