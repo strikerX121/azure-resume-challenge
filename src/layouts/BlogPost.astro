@@ -81,6 +81,8 @@ function readTime(body: string) {
         </time>
       </div>
 
+      {Astro.url.pathname.replace(/\/$/, '') === '/blog/how-we-built-a-logistics-platform-on-azure' && <p style="font-size:0.875rem;color:var(--color-text-muted);line-height:1.6;margin-bottom:1.5rem;">Editorial update: This article's attribution and project-status wording has been aligned with the SASSI case study. The original publication date is retained; it is not a new delivery announcement.</p>}
+
       <h1 style="font-family:var(--font-display);font-size:clamp(1.875rem,4vw,2.75rem);font-weight:800;line-height:1.2;margin-bottom:1.25rem;">{title}</h1>
       <p style="font-size:1.125rem;color:var(--color-text-muted);line-height:1.6;margin-bottom:1.5rem;">{description}</p>
 

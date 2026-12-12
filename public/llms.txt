@@ -78,7 +78,8 @@ Healthcare and EMR **product** enquiries are handled by 3 Stripes Technologies
 - [About](https://www.antoniocumberbatch.com/about/): background, how he works, credential grid.
 - [Resume](https://www.antoniocumberbatch.com/resume/): full work history and skills, with the current downloadable CV.
 - [Blog](https://www.antoniocumberbatch.com/blog/): writing on cloud, Copilot, automation and engineering.
-- [Resources](https://www.antoniocumberbatch.com/resources/): free checklists and downloads.
+- [Resources](https://www.antoniocumberbatch.com/resources/): Plan a useful staff Copilot pilot with checks for licensing, permissions, ownership, training and evaluation. Read online or download the checklist. No email required.
+- [Read the checklist online](https://www.antoniocumberbatch.com/resources/ai-copilot-staff-readiness-checklist/)
 - [Contact](https://www.antoniocumberbatch.com/contact/)
 
 ## Case studies
@@ -97,11 +98,9 @@ than independently measured.
   claiming, timestamp guards on specific automation trigger paths, closed-period
   enforcement on finance writes, and 31 test suites. Live in production.
 - [SASSI Logistics Platform](https://www.antoniocumberbatch.com/work/sassi/):
-  a package-forwarding business moved off WhatsApp and spreadsheets onto a
-  full-stack Azure platform. Client portal, admin and warehouse dashboards,
-  AI-assisted support ticketing. User base reported by the client at 200+.
-  Live in production; later feature work runs through a separate client approval
-  gate.
+  Antonio-led, team-delivered client work connecting customer pre-alerts,
+  warehouse receiving, invoices and shop-and-ship purchases on Azure.
+  Follow-up warehouse fixes and client review remain open.
 - [3 Stripes Tech EMR](https://www.antoniocumberbatch.com/work/3-stripes-tech/):
   a cloud-based EMR built for Caribbean healthcare providers. Co-founded and
   architected the V3 rebuild. Measured during that rollout: server-driven

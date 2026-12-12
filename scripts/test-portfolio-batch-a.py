@@ -79,7 +79,9 @@ class BatchA(unittest.TestCase):
         self.assertTrue(any(a.get('href') == 'https://calendar.app.google/hxSqa4yRVmLW5fubA' for a in p.links))
         # Preserve exact contact script, fields, booking targets and shared logic.
         for name in ['src/layouts/BaseLayout.astro', 'src/styles/global.css', 'package-lock.json']:
-            before = subprocess.check_output(['git', 'show', '46986ef82db0f3d93d1be041a6144e76e11bf825:' + name], cwd=ROOT)
+            # Rebase the protected baseline to Phase 1 intake main, including the
+            # already-released yellow-fever articleHeadline support.
+            before = subprocess.check_output(['git', 'show', '5dae232a316d1586da3434040c138542df60085e:' + name], cwd=ROOT)
             self.assertEqual((ROOT / name).read_bytes().replace(b'\r\n', b'\n'), before.replace(b'\r\n', b'\n'))
         source = (ROOT / 'src/pages/contact.astro').read_text(encoding='utf-8')
         before = subprocess.check_output(['git', 'show', '46986ef82db0f3d93d1be041a6144e76e11bf825:src/pages/contact.astro'], cwd=ROOT, text=True)
