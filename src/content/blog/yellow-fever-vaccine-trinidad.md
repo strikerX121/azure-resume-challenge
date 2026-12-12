@@ -1,7 +1,7 @@
 ---
 title: "Travelling to Malaysia from Trinidad and Tobago? Sort Out Your Yellow Fever Certificate First."
 seoTitle: "Yellow Fever Certificate for Malaysia: My Experience in Trinidad and Tobago."
-description: "Malaysia from Trinidad and Tobago: my yellow-fever vaccination at the doctor, the documents I submitted to the CMOH for the international certificate, and the three-day callback for collection."
+description: "My December 2026 yellow-fever preparation in Trinidad and Tobago: vaccination in St. Augustine, application in Arima and certificate collection on December 3."
 pubDate: 2026-12-01
 category: "Travel"
 tags: ["Trinidad", "travel preparation", "firsthand notes"]
@@ -12,12 +12,14 @@ Preparing to travel to Malaysia from Trinidad and Tobago put the yellow-fever va
 
 On December 1, 2026, I did both. Here is exactly how it went.
 
+Update, December 3, 2026: I collected my international yellow-fever certificate from the CMOH office. The vaccination and application account below was written on December 1. Collection completed my paperwork step; it is not a guarantee of admission or a check of anyone else's travel requirements.
+
 Why it mattered for my route: [Malaysian Immigration](https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/) requires a yellow-fever certificate on arrival from countries at risk of transmission, and the [Ministry of Health travel advisory (PDF, October 2022)](https://www.moh.gov.my/images/perkhidmatan-utama/info-kesihatan/yellow-fever/Yellow_Fever_Travel_Advisory_updated_12_October_2022.pdf), linked from its [yellow-fever page](https://www.moh.gov.my/en/core/health-information/yellow-fever), lists Trinidad and Tobago. The rule follows where you are travelling from, including airport transits of more than 12 hours in a risk country, rather than your nationality. The certificate becomes valid 10 days after vaccination, so the vaccine date matters as much as the paperwork.
 
 <div class="yf-process" aria-label="The process, step by step">
   <div><span class="yf-kicker">01 / St. Augustine</span><strong>Vaccine received</strong><span>Local vaccine card in hand</span></div>
   <div><span class="yf-kicker">02 / Arima</span><strong>Application submitted</strong><span>Documents handed to CMOH</span></div>
-  <div><span class="yf-kicker">03 / Final step</span><strong>Certificate collection</strong><span>Office calls in three days</span></div>
+  <div><span class="yf-kicker">03 / Final step</span><strong>Certificate collected</strong><span>Collected December 3, 2026</span></div>
 </div>
 
 <nav class="yf-jump" aria-label="In this article"><a href="#first-stop">The vaccination</a><a href="#paperwork">What I submitted</a><a href="#locations">Where to go</a><a href="#collection">Collection</a></nav>
@@ -68,6 +70,8 @@ Both stops, with map links and phone numbers.
 
 <h2 id="collection">Final step: collection</h2>
 
-With everything submitted, the CMOH staff told me to expect a call in three days to collect the certificate. That collection is the final step of the process: vaccine in St. Augustine, application in Arima, then collection once the office calls.
+When I submitted my application on December 1, the CMOH staff told me to expect a call in three days. I collected the international yellow-fever certificate on December 3, 2026.
+
+The callback estimate was what I was told at that office, not a guaranteed collection time. Confirm current document requirements and collection arrangements with the office before your visit. Check current official health and entry guidance for your own route and travel date.
 
 <div class="yf-endnote"><p>This was my experience in December 2026. Confirm current document requirements and collection arrangements with the office before your visit.</p></div>

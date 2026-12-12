@@ -35,8 +35,9 @@ const services = [
     desc: 'I served as the primary US delivery resource for the Microsoft 365 Copilot workshop programme, training 2,574+ professionals across banking, healthcare, government, education, and manufacturing in a single year. I bring that exact program to Caribbean businesses: Copilot readiness assessments, adoption workshops, and secure AI productivity enablement. Built on a simple principle: Adoption Over Access. Giving your team AI tools is easy. Getting them to actually use them is the work.',
     for: 'Teams rolling out Microsoft Copilot, SMB owners, department leads.',
     engagement: 'Workshop series, readiness assessments, or ongoing enablement programs.',
-    cta: 'Book an AI Enablement Session',
-    href: '/contact',
+    cta: "Discuss your team's Copilot readiness",
+    href: '/contact/',
+    id: 'copilot-enablement',
   },
   {
     num: '04',
@@ -251,13 +252,19 @@ const faqSchema = {
   <section style="padding:0 1.5rem 5rem;">
     <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:2rem;">
       {services.map((s) => (
-        <div class:list={['reveal', { 'emr-referral': s.referral }]} style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:16px;overflow:hidden;">
+        <div id={s.id} class:list={['reveal', { 'emr-referral': s.referral }]} style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:16px;overflow:hidden;scroll-margin-top:6rem;">
           <div style="padding:2.5rem;border-bottom:1px solid var(--color-border);">
             <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--color-accent);display:block;margin-bottom:0.625rem;">{s.num}</span>
             <h2 style="font-family:var(--font-display);font-size:1.75rem;font-weight:800;margin:0 0 0.5rem;">{s.label}</h2>
             <p style="font-size:1.0625rem;color:var(--color-accent);margin:0 0 1.25rem;font-weight:500;">{s.tagline}</p>
             <p style="font-size:1rem;color:#D1CDC6;line-height:1.7;max-width:680px;margin:0;">{s.desc}</p>
           </div>
+          {s.id === 'copilot-enablement' && <div class="copilot-readiness-intro" style="padding:1.75rem 2.5rem;">
+            <h3>Not sure whether your team needs readiness work or adoption support?</h3>
+            <p>Start with the staff readiness checklist. If the gaps are still unclear, send one task, the Copilot experience you use or are considering, and the main obstacles. We can use an initial conversation to clarify fit before discussing a separately scoped assessment, workshop or implementation engagement.</p>
+            <p>The initial conversation does not include a tenant audit, licensing determination, configuration changes or a written assessment.</p>
+            <a href="/resources/#copilot-staff-readiness">Get the staff readiness checklist</a>
+          </div>}
           <div style="padding:1.75rem 2.5rem;display:grid;grid-template-columns:1fr 1fr auto;gap:1.5rem;align-items:center;">
             <div>
               <p style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-text-muted);margin:0 0 0.375rem;">Best for</p>
@@ -268,7 +275,7 @@ const faqSchema = {
               <p style="font-size:0.9375rem;color:var(--color-text);margin:0;">{s.engagement}</p>
             </div>
             <div style="display:flex;flex-direction:column;gap:0.625rem;align-items:flex-start;">
-              <a href={s.href} data-track={s.href === '/contact' ? 'project_enquiry_intent' : undefined} data-track-context={s.href === '/contact' ? `services-offer-${s.num}` : undefined} target={s.target} rel={s.rel} style="background:var(--color-accent-strong);color:#fff;padding:0.75rem 1.5rem;border-radius:8px;font-weight:600;text-decoration:none;font-size:0.875rem;white-space:nowrap;transition:background 0.2s;" onmouseover="this.style.background='var(--color-accent-strong-hover)'" onmouseout="this.style.background='var(--color-accent-strong)'">
+              <a href={s.href} data-track={s.href.replace(/\/$/, '') === '/contact' ? 'project_enquiry_intent' : undefined} data-track-context={s.href.replace(/\/$/, '') === '/contact' ? `services-offer-${s.num}` : undefined} target={s.target} rel={s.rel} style="background:var(--color-accent-strong);color:#fff;padding:0.75rem 1.5rem;border-radius:8px;font-weight:600;text-decoration:none;font-size:0.875rem;white-space:nowrap;transition:background 0.2s;" onmouseover="this.style.background='var(--color-accent-strong-hover)'" onmouseout="this.style.background='var(--color-accent-strong)'">
                 {s.cta}
               </a>
               {s.extraNote && <p style="font-size:0.8125rem;color:var(--color-text-muted);margin:0;" set:html={s.extraNote}></p>}
@@ -329,6 +336,9 @@ const faqSchema = {
 </BaseLayout>
 
 <style>
+  .copilot-readiness-intro h3 { font-weight: 700; font-size: 1.125rem; margin-bottom: .75rem; }
+  .copilot-readiness-intro p { line-height: 1.75; color: var(--color-text-muted); margin: .75rem 0; }
+  .copilot-readiness-intro a { display: inline-block; padding: .75rem 0; color: var(--color-accent); }
   /* The longer referral CTA and preserved demo address must not widen the
      grid or clip inside this card. Other service cards retain their styles. */
   .emr-referral :global(a) {

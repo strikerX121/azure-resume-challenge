@@ -77,4 +77,8 @@ Most people use G and C. Adding S and E is where the real gains are. The habit b
 
 Sing it on the car ride home. Use it the next time you open Copilot. The results will be different.
 
-This is the kind of thing I cover in Copilot adoption workshops: practical frameworks that change how people actually work, not just feature walkthroughs. If your team is rolling out Copilot, [here's how we can work together](/services). And if you want to know whether your team is ready to make the most of it, grab the [AI & Copilot Staff Readiness Checklist](/resources). It's free.
+Good prompting is one part of adoption. Your team also needs the right access, permitted sources, human review and a useful task. Use the free AI & Copilot Staff Readiness Checklist to identify the gaps before expanding a pilot. No email is required.
+
+[Get the staff readiness checklist](/resources/#copilot-staff-readiness)
+
+If you want to discuss the gaps, [explore AI adoption support](/services/#copilot-enablement).

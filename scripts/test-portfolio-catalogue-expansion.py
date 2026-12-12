@@ -120,7 +120,15 @@ class CatalogueExpansion(unittest.TestCase):
                      'src/pages/about.astro', 'src/pages/resume.astro', 'src/data/continuing-learning.ts',
                      'src/pages/contact.astro', 'src/layouts/BaseLayout.astro', 'package-lock.json']:
             before = subprocess.check_output(['git', 'show', 'HEAD:' + name], cwd=ROOT)
-            self.assertEqual((ROOT / name).read_bytes().replace(b'\r\n', b'\n'), before.replace(b'\r\n', b'\n'), name)
+            current = (ROOT / name).read_bytes().replace(bytes([13, 10]), bytes([10]))
+            before = before.replace(bytes([13, 10]), bytes([10]))
+            if name == 'src/pages/contact.astro':
+                # Only the approved adjacent, non-interactive Phase 1 context may
+                # differ. Form, fields, scripts, booking and fallback stay exact.
+                pattern = rb'        <section aria-labelledby="copilot-contact-context">.*?</section>\n\n'
+                current = re.sub(pattern, b'', current, flags=re.S)
+                before = re.sub(pattern, b'', before, flags=re.S)
+            self.assertEqual(current, before, name)
         for route in ['work/sassi', 'work/3-stripes-tech']:
             self.assertIn('Naeem', Page(route).visible)
             self.assertIn('Rakib', Page(route).visible)

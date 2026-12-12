@@ -50,4 +50,8 @@ If you'd say "summarize the discussion" to a new hire without pointing them to t
 
 Vague prompts aren't wrong because Copilot is bad. They're risky because Copilot is good enough that the wrong answer looks like the right one.
 
-This is the kind of thing I cover in Copilot adoption workshops, especially with teams in regulated industries where output accuracy is not optional. [Find out how I can help →](/services)
+Checking the source is a staff habit, but adoption needs more than a better prompt. The AI & Copilot Staff Readiness Checklist covers access, permitted data, training, review and pilot evaluation.
+
+[Read the staff readiness checklist](/resources/ai-copilot-staff-readiness-checklist/)
+
+<a href="/contact/" data-track="project_enquiry_intent" data-track-context="blog-vague-prompts-readiness">Discuss your team's Copilot readiness</a>

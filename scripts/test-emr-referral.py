@@ -79,6 +79,8 @@ const source=cp.execFileSync('git',['show','dd2af950f9ffc17cac01d34f78fc7884c053
 const code=source.split('---')[1].replace(/^import .*;$/mg,'');
 console.log(JSON.stringify(vm.runInNewContext(code+';({serviceSchema,orgSchema,breadcrumbSchema,frameworkSchema,faqSchema})')));"""
     baseline = json.loads(subprocess.check_output(['node', '-e', program], text=True))
+    # Phase 1 preserves this offer; only its approved contact URL gains a slash.
+    baseline['serviceSchema']['itemListElement'][2]['item']['offers']['url'] = 'https://www.antoniocumberbatch.com/contact/'
     for i in [0, 2, 3]:
         assert lists[0]['itemListElement'][i] == baseline['serviceSchema']['itemListElement'][i]
     for key in ['orgSchema', 'breadcrumbSchema', 'frameworkSchema', 'faqSchema']:

@@ -16,7 +16,7 @@ export const CASE_STUDIES: Record<string, InternalLink> = {
   sassi: {
     href: '/work/sassi',
     label: 'SASSI Logistics Platform',
-    blurb: 'WhatsApp, spreadsheets and phone calls replaced by a full-stack Azure platform serving 200+ active users.',
+    blurb: 'Antonio-led, team-delivered client work connecting customer pre-alerts, warehouse receiving, invoices and shop-and-ship purchases on Azure. Follow-up warehouse fixes and client review remain open.',
   },
   threeStripes: {
     href: '/work/3-stripes-tech',
