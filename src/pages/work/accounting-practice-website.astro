@@ -20,7 +20,7 @@ const description = 'A five-page website for LT Accounting Services, with ongoin
 const workstreams = [
   {
     name: 'Client reviews section',
-    desc: 'Three reviews supplied by the practice, published word for word under the supplied reviewer names, in a section placed ahead of the homepage contact call to action. A second design pass refined the cards, quotation marks and spacing to match the site\'s green brand.',
+    desc: 'Four reviews supplied by the practice, published word for word under the supplied reviewer names, in a section placed ahead of the homepage contact call to action. A second design pass refined the cards, quotation marks and spacing to match the site\'s green brand.',
     tags: ['Next.js', 'Accessible markup', 'Browser tests'],
   },
   {
@@ -88,7 +88,7 @@ const workstreams = [
   <!-- STATS -->
   <section style="padding:0 1.5rem 2.5rem;">
     <div class="reveal" style="max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;">
-      {[['5', 'Website pages'], ['Static', 'No taxpayer data hosted'], ['Editable', 'Client-controlled notice'], ['3', 'Published practice reviews']].map(([val, label]) => (
+      {[['5', 'Website pages'], ['Static', 'No taxpayer data hosted'], ['Editable', 'Client-controlled notice'], ['4', 'Published practice reviews']].map(([val, label]) => (
         <div style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:8px;padding:1rem;text-align:center;">
           <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;color:var(--color-accent);">{val}</div>
           <div style="font-size:0.8125rem;color:var(--color-text-muted);margin-top:0.25rem;">{label}</div>
@@ -101,9 +101,9 @@ const workstreams = [
     <div class="prose" style="max-width:900px;margin:0 auto;">
       <h2>The published delivery</h2>
       <p>A five-page marketing website: Home, Services, About, Client Centre and Contact. Client Login sends clients to the practice's existing secure portal from its tax software provider, so no taxpayer data, login or database lives on this site. It is a static build on low-cost static hosting.</p>
-      <h2>Walkthrough and remaining work</h2>
-      <p>At the December 2, 2026 client walkthrough, we covered the spreadsheet controls for the homepage notice, its weekly update cadence and the existing secure portal. The client confirmed the recent wording changes had been made and gave positive feedback on the website.</p>
-      <p><strong>The website is live; project closeout is still in progress.</strong> Stripe payment integration is still pending, along with a small increase to the moving banner text size requested during the walkthrough. A follow-up walkthrough using the client's own tax return is planned for January.</p>
+      <h2>Payments, reviews and handover</h2>
+      <p>This site gives an accounting practice's clients a clear path to its existing secure portal, without adding a new system to manage. It includes a spreadsheet-controlled homepage banner the practice can update without touching code, a direct secure-portal redirect, and a Client Centre with a live Stripe payment link so clients can pay their balance directly.</p>
+      <p>Four client reviews are published on the site. Closeout documentation, design and technical, was delivered as part of project handover.</p>
       <h2>The shape of the work</h2>
       <p>Most of the value in a small practice's website comes after launch. The practice sends requests in plain language: add the reviews clients have sent in, make the notice harder to miss, make the checklist easier to scan. Each request is scoped against what was actually asked, built and tested locally, reviewed, released and then checked on the live site before the practice hears it is done.</p>
     </div>
