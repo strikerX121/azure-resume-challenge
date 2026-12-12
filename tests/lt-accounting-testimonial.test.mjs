@@ -35,18 +35,24 @@ test('component escapes source text and does not invent ratings or attribution',
   assert.ok(!component.includes('set:html'));
   assert.ok(!component.includes('ReviewRating'));
 });
-test('emitted case study contains the approved quote once and no placeholder or unverified closeout', () => {
+test('emitted case study contains the approved quote once and the approved Revision 3 copy', () => {
   const raw = readFileSync(new URL('../dist/work/accounting-practice-website/index.html', import.meta.url), 'utf8');
   const html = raw.replace(/&#39;|&#x27;|&apos;/g, "'");
   assert.equal(html.split("I'm so proud of our website.").length - 1, 1);
   assert.equal(html.split('Leslie Thomas, LT Accounting Services').length - 1, 1);
   assert.equal(html.split('id="client-feedback-heading"').length - 1, 1);
   assert.ok(html.includes('The published delivery'));
-  assert.ok(html.includes('Three reviews supplied by the practice'));
-  assert.ok(html.includes('December 2, 2026'));
-  assert.ok(html.includes('Stripe payment integration is still pending'));
-  assert.ok(html.includes('closeout is still in progress'));
-  assert.ok(html.includes('small increase to the moving banner text size'));
+  assert.ok(html.includes('Four reviews supplied by the practice'));
+  assert.ok(html.includes('a Client Centre with a live Stripe payment link so clients can pay their balance directly'));
+  assert.ok(html.includes('Four client reviews are published on the site.'));
+  assert.ok(html.includes('Closeout documentation, design and technical, was delivered as part of project handover.'));
+  // Stale status and walkthrough narrative must not return.
+  assert.ok(!/Three reviews|still pending|still in progress|remaining work|client walkthrough|December 2, 2026 client/i.test(html));
+  // Screenshot caption carries month and year only, no day-level date anywhere on the page.
+  assert.ok(html.includes('Screenshot of the public homepage, captured December 2026.'));
+  assert.ok(!/\b(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4}\b/.test(html));
+  // No individual reviewer names on this page.
+  assert.ok(!/Dichelle|L\. John|Chantelle|Gail Augustus/i.test(html));
   assert.ok(!html.includes('I am very happy.'));
   assert.ok(!html.includes('nicest website'));
   assert.ok(!/private review|permission pending|not approved for public use|00:00:03|walkthrough transcript/i.test(html));
