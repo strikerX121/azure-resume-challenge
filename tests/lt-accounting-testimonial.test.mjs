@@ -48,6 +48,9 @@ test('emitted case study contains the approved quote once and the approved Revis
   assert.ok(html.includes('Closeout documentation, design and technical, was delivered as part of project handover.'));
   // Stale status and walkthrough narrative must not return.
   assert.ok(!/Three reviews|still pending|still in progress|remaining work|client walkthrough|December 2, 2026 client/i.test(html));
+  // Screenshot caption carries month and year only, no day-level date anywhere on the page.
+  assert.ok(html.includes('Screenshot of the public homepage, captured December 2026.'));
+  assert.ok(!/\b(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4}\b/.test(html));
   // No individual reviewer names on this page.
   assert.ok(!/Dichelle|L\. John|Chantelle|Gail Augustus/i.test(html));
   assert.ok(!html.includes('I am very happy.'));
