@@ -122,12 +122,12 @@ const flowCount = SHOWCASE.reduce((n, c) => n + c.flows.length, 0);
   <section style="padding:0 1.5rem 5rem;">
     <div style="max-width:1200px;margin:0 auto;">
       <div class="reveal scope-card" style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:12px;padding:2rem;box-shadow:var(--shadow-sm);">
-        <h2 style="font-family:var(--font-display);font-size:1.375rem;font-weight:800;margin:0 0 1.5rem;">How an automation gets scoped</h2>
+        <h2 style="font-family:var(--font-display);font-size:1.375rem;font-weight:800;margin:0 0 1.5rem;">How workflow work is scoped</h2>
         <ol class="auto-steps" style="list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;">
           {[
-            ['1', 'Find the repeated job', 'We map one process end to end and pick the step that costs the most time or goes wrong most often.'],
-            ['2', 'Centralise the data', 'Automation on top of scattered spreadsheets just moves the mess faster. The source of truth comes first.'],
-            ['3', 'Automate with a human owner', 'Every workflow has a person who owns it, a log of what it did, and a clear point where it hands off.'],
+            ["1", "Describe one repeated job", "Start with its beginning, end, tools, handoffs and failure point. Initial contact is for fit, not a completed process review."],
+            ["2", "Agree any diagnostic work", "If a closer review is useful, agree its inputs, outputs, boundaries and commercial terms first. A process map, bottleneck review, tool recommendation or build estimate is included only if expressly scoped."],
+            ["3", "Approve a build separately", "Agree the implementation, responsible people, data permissions, review and support boundaries before work begins. A diagnostic or estimate does not authorize production changes."],
           ].map(([n, t, d]) => (
             <li>
               <span style="display:inline-flex;width:36px;height:36px;border-radius:10px;background:rgba(255,107,43,0.15);border:1px solid rgba(255,107,43,0.25);color:var(--color-accent);font-family:var(--font-display);font-weight:800;font-size:0.875rem;align-items:center;justify-content:center;margin-bottom:0.875rem;" aria-hidden="true">{n}</span>
@@ -143,11 +143,11 @@ const flowCount = SHOWCASE.reduce((n, c) => n + c.flows.length, 0);
   <!-- CTA -->
   <section style="background:var(--color-surface);border-top:1px solid var(--color-border);padding:4rem 1.5rem;">
     <div style="max-width:720px;margin:0 auto;text-align:center;">
-      <h2 class="reveal" style="font-family:var(--font-display);font-size:2rem;font-weight:800;margin-bottom:1rem;">Have a process that should run itself?</h2>
-      <p class="reveal" style="font-size:1rem;color:var(--color-text-muted);line-height:1.7;margin:0 0 2rem;">Tell me which job eats the most hours each week. A working session maps it, names the tools and gives you a build estimate.</p>
+      <h2 class="reveal" style="font-family:var(--font-display);font-size:2rem;font-weight:800;margin-bottom:1rem;">Which repeated job needs attention?</h2>
+      <p class="reveal" style="font-size:1rem;color:var(--color-text-muted);line-height:1.7;margin:0 0 2rem;">Send a short outline of one workflow, the tools involved, where it breaks and the result you need. I review enquiries personally. The first conversation clarifies fit; it does not include a written diagnostic, tool recommendation or build estimate. Further work needs an agreed scope and commercial terms.</p>
       <div class="reveal" style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;">
-        <a href="/contact/" data-track="project_enquiry_intent" data-track-context="automations-cta" class="btn btn-primary">Discuss an automation</a>
-        <a href="/shop/" class="btn btn-secondary">Book a workflow consultation</a>
+        <a href="/contact/" data-track="project_enquiry_intent" data-track-context="automations-cta" class="btn btn-primary">Describe one workflow</a>
+        <a href="/services/#workflow-consultation" class="btn btn-secondary">See workflow engagement boundaries</a>
       </div>
     </div>
   </section>

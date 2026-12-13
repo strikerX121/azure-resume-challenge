@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import BuyerChooser from '../../components/BuyerChooser.astro';
+import decisionProof from '../../data/decision-proof.json';
 
 // Project summaries audited 2026-10-23 against the current repos and the
 // governing client notes in the vault.
@@ -31,12 +33,11 @@ const projects = [
     title: 'SASSI Logistics Platform',
     category: 'Logistics & Supply Chain',
     year: 2024,
-    status: 'Live in production',
     tone: 'live',
-    desc: 'Antonio-led, team-delivered client work connecting customer pre-alerts, warehouse receiving, invoices and shop-and-ship purchases on Azure. Warehouse updates acknowledged in October 2026 have follow-up fixes and client review still open.',
+    ...decisionProof.sassi,
     tags: ['Azure', 'n8n', 'GPT-4', 'PostgreSQL'],
-    href: '/work/sassi',
-    stat: 'Customer and warehouse workflows',
+    href: '/work/sassi/',
+    stat: '',
     logo: '/images/logos/sassi-logo.svg',
     logoBg: '#fff',
   },
@@ -44,12 +45,11 @@ const projects = [
     title: '3 Stripes Tech EMR',
     category: 'Healthcare IT',
     year: 2025,
-    status: 'Live in production',
     tone: 'live',
-    desc: 'A co-founded EMR product for Caribbean practices, connecting appointments, patient records and consultation notes. I led cloud architecture and the V3 rebuild with the 3ST team. The product team reports practice use at ABC Paediatrics; current plans and rollout options belong with 3ST.',
+    ...decisionProof.emr,
     tags: ['NestJS', 'React 19', 'Azure Front Door', 'PostgreSQL'],
-    href: '/work/3-stripes-tech',
-    stat: 'In clinical use',
+    href: '/work/3-stripes-tech/',
+    stat: '',
     logo: '/images/logos/3st-logo.svg',
     logoBg: '#0F1624',
   },
@@ -57,12 +57,11 @@ const projects = [
     title: 'Qualitech, QT Digital',
     category: 'Automation & Integration',
     year: 2026,
-    status: '3 active workstreams, further development ongoing',
     tone: 'progress',
-    desc: 'Antonio-led work alongside Hamza on automation and portal development and Rakib on design. Sales, marketing and operations automation are active. The website rebuild is delivered; voice calling, the department portal and HR remain in development.',
+    ...decisionProof.qualitech,
     tags: ['n8n', 'Retell AI', 'Twilio', 'Azure', 'PostgreSQL'],
-    href: '/work/qualitech',
-    stat: 'Automation in use',
+    href: '/work/qualitech/',
+    stat: '',
     logo: '/images/logos/qualitech-logo.png',
     logoBg: '#fff',
   },
@@ -171,6 +170,8 @@ const BADGE_TONES = {
     </div>
   </section>
 
+  <BuyerChooser />
+
   <section style="padding:0 1.5rem 5rem;">
     <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:1.5rem;">
       {projects.map((p) => {
@@ -182,7 +183,7 @@ const BADGE_TONES = {
           target={p.external ? '_blank' : undefined}
           rel={p.external ? 'noopener noreferrer' : undefined}
           class="card-lift reveal work-card"
-          style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:12px;padding:2rem;text-decoration:none;display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:center;"
+          style={`background:var(--color-surface);border:1px solid var(--color-border);border-radius:12px;padding:2rem;text-decoration:none;display:grid;grid-template-columns:${p.linkLabel ? 'minmax(0,1fr) minmax(0,220px)' : '1fr auto'};gap:1.5rem;align-items:center;`}
         >
           <div>
             <div style="display:flex;align-items:center;gap:0.875rem;margin-bottom:0.875rem;flex-wrap:wrap;">
@@ -193,7 +194,7 @@ const BADGE_TONES = {
                   before every separator, so a wrap can never start a line
                   with a stray middot (it used to orphan "· 2026" on mobile). */}
               <span style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-accent);">{p.category.replaceAll(' · ', '\u00a0· ')}<span style="font-weight:400;text-transform:none;letter-spacing:normal;color:var(--color-text-muted);">{'\u00a0· '}{p.year}</span></span>
-              <span style={`font-size:0.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;padding:0.1875rem 0.5rem;border-radius:100px;${badgeStyle}`}>{p.status}</span>
+              <span style={`font-size:0.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;padding:0.1875rem 0.5rem;border-radius:100px;${p.linkLabel ? 'border-radius:12px;line-height:1.6;max-width:100%;text-transform:none;letter-spacing:normal;' : ''}${badgeStyle}`}>{p.status}</span>
             </div>
             <h2 style="font-family:var(--font-display);font-size:1.375rem;font-weight:700;color:var(--color-text);margin:0 0 0.75rem;">{p.title}</h2>
             <p style="font-size:0.9375rem;color:var(--color-text-muted);line-height:1.6;margin:0 0 1.25rem;max-width:640px;">{p.desc}</p>
@@ -207,7 +208,7 @@ const BADGE_TONES = {
             <div style="font-family:var(--font-display);font-size:1.125rem;font-weight:700;color:var(--color-text);margin-bottom:0.25rem;">{p.stat}</div>
             {p.href && (
               <div style="font-size:0.875rem;font-weight:600;color:var(--color-accent);">
-                {p.external ? 'Visit the live site' : 'View case study'} &rarr;
+                {p.linkLabel ?? (p.external ? 'Visit the live site' : 'View case study')} &rarr;
               </div>
             )}
           </div>
@@ -229,25 +230,13 @@ const BADGE_TONES = {
 
   <section style="background:var(--color-surface);border-top:1px solid var(--color-border);padding:4rem 1.5rem;">
     <div style="max-width:720px;margin:0 auto;text-align:center;">
-      <h2 class="reveal" style="font-family:var(--font-display);font-size:2rem;font-weight:800;margin-bottom:1rem;">Have a problem that looks like one of these?</h2>
-      <p class="reveal" style="font-size:1rem;color:var(--color-text-muted);line-height:1.7;margin:0 0 2rem;">
-        Tell me what is breaking and what you have already tried. If it is a fit I will say so, and if it needs someone else I will say that too.
-      </p>
-      <a
-        class="reveal"
-        href="/contact/"
-        data-track="project_enquiry_intent"
-        data-track-context="work-index"
-        style="background:var(--color-accent-strong);color:#fff;padding:0.8125rem 1.75rem;border-radius:8px;font-weight:600;text-decoration:none;font-size:0.9375rem;display:inline-block;transition:background 0.2s;"
-        onmouseover="this.style.background='var(--color-accent-strong-hover)'"
-        onmouseout="this.style.background='var(--color-accent-strong)'"
-      >
-        Discuss your project
-      </a>
-      <p class="reveal" style="font-size:0.875rem;color:var(--color-text-muted);margin:1.5rem 0 0;">
-        Looking at the EMR as a product rather than as a build?
-        <a href="https://www.3stripestech.com" target="_blank" rel="noopener noreferrer" style="color:var(--color-accent);text-decoration:underline;text-underline-offset:3px;">See 3 Stripes Technologies</a>.
-      </p>
+      <h2 style="font-family:var(--font-display);font-size:2rem;font-weight:800;margin-bottom:1rem;">Choose the next decision, not a generic sales call.</h2>
+      <p style="color:var(--color-text-muted);line-height:1.7;margin-bottom:1.5rem;">For an operational problem, start with the workflow engagement boundaries. For a specialist contribution, describe your team and the responsibility gap. For clinic software, go directly to 3ST. The cases explain my responsibility and each project's status; they are not a promise of identical scope or outcomes.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;">
+        <a href="/services/#workflow-consultation" class="text-link">Read workflow engagement boundaries</a>
+        <a href="/contact/" data-track="project_enquiry_intent" data-track-context="work-index" class="text-link">Discuss a specialist contribution</a>
+        <a href="https://www.3stripestech.com/signup" class="text-link">Create a 3ST account</a>
+      </div>
     </div>
   </section>
 

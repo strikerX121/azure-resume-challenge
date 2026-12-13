@@ -1,0 +1,730 @@
+{
+  "C01": [
+    {
+      "label": "Eyebrow",
+      "text": "Choose the work you need"
+    },
+    {
+      "label": "Heading",
+      "text": "Start with the responsibility you need covered."
+    },
+    {
+      "label": "Introduction",
+      "text": "An operational problem, a gap in your delivery team and a clinic software decision need different next steps."
+    },
+    {
+      "label": "Card 1 heading",
+      "text": "An operational problem to solve"
+    },
+    {
+      "label": "Body",
+      "text": "You own a process that breaks, repeats information or depends on someone remembering the next step. Start with one workflow and the result you need. We can clarify whether a separately scoped diagnostic or team-delivered build makes sense."
+    },
+    {
+      "label": "Primary link",
+      "text": "Explore workflow support"
+    },
+    {
+      "label": "Href",
+      "text": "/services/#workflow-consultation"
+    },
+    {
+      "label": "Proof link",
+      "text": "See the SASSI workflow case"
+    },
+    {
+      "label": "Href",
+      "text": "/work/sassi/"
+    },
+    {
+      "label": "Card 2 heading",
+      "text": "A specialist contribution to your team"
+    },
+    {
+      "label": "Body",
+      "text": "You already have a team and need cloud architecture, integration or technical delivery responsibility covered. Describe the decision or contribution you need, the team around it and who owns implementation."
+    },
+    {
+      "label": "Primary link",
+      "text": "Discuss a specialist contribution"
+    },
+    {
+      "label": "Href",
+      "text": "/contact/"
+    },
+    {
+      "label": "Proof link",
+      "text": "See my architecture and delivery role"
+    },
+    {
+      "label": "Href",
+      "text": "/work/sassi/"
+    },
+    {
+      "label": "Card 3 heading",
+      "text": "EMR software for your clinic"
+    },
+    {
+      "label": "Body",
+      "text": "Evaluate 3ST's electronic medical records and clinic-management software on the product site. Account creation is the starting point; current plans are there, and demo or setup help is optional."
+    },
+    {
+      "label": "Primary link",
+      "text": "Create a 3ST account"
+    },
+    {
+      "label": "Href",
+      "text": "https://www.3stripestech.com/signup"
+    },
+    {
+      "label": "Secondary link",
+      "text": "View current 3ST plans"
+    },
+    {
+      "label": "Href",
+      "text": "https://www.3stripestech.com/pricing"
+    },
+    {
+      "label": "Proof link",
+      "text": "Read the EMR delivery case"
+    },
+    {
+      "label": "Href",
+      "text": "/work/3-stripes-tech/"
+    }
+  ],
+  "C02": [
+    {
+      "label": "Heading",
+      "text": "Need a contribution, not a whole delivery team?"
+    },
+    {
+      "label": "Body",
+      "text": "I can contribute individually on cloud architecture, integration or technical delivery, or scope a team-delivered implementation with you. Describe the problem or decision, your existing team, the responsibility gap, relevant constraints and who will approve the work. A short, non-sensitive summary is enough."
+    },
+    {
+      "label": "Boundary",
+      "text": "The first conversation clarifies fit and responsibilities. It does not include a technical assessment, written design, implementation or ongoing support. We agree the contribution, deliverables, exclusions and commercial terms before commissioned work begins."
+    },
+    {
+      "label": "Next step",
+      "text": "I review enquiries personally and route agreed work to the appropriate contributors. Roles and approval responsibilities are agreed for the project, not assumed from a case study."
+    },
+    {
+      "label": "CTA",
+      "text": "Discuss a specialist contribution"
+    },
+    {
+      "label": "Href",
+      "text": "/contact/"
+    },
+    {
+      "label": "Proof link",
+      "text": "See my role in the SASSI case"
+    },
+    {
+      "label": "Href",
+      "text": "/work/sassi/"
+    }
+  ],
+  "C03": [
+    {
+      "label": "Heading",
+      "text": "ARC Cloud Consulting"
+    },
+    {
+      "label": "Tagline",
+      "text": "Cloud architecture, integration and technical delivery."
+    },
+    {
+      "label": "Body",
+      "text": "ARC is my consulting identity for cloud and integration work. Start with the business problem or the technical responsibility you need covered, rather than assuming you need a complete platform build."
+    },
+    {
+      "label": "Fit",
+      "text": "Businesses needing a bounded cloud or integration engagement, or teams needing architecture and technical delivery input."
+    },
+    {
+      "label": "Not fit",
+      "text": "An open-ended support obligation, an assumed delivery slot or changes to production before scope and approvals are agreed."
+    },
+    {
+      "label": "Inputs",
+      "text": "Describe the current systems, the problem, the people responsible and the decision you need to make. Do not send credentials or private records."
+    },
+    {
+      "label": "Engagement boundary",
+      "text": "Initial contact clarifies fit. Any assessment, implementation or ongoing support is separately scoped and commercially agreed. Contact through this portfolio does not select a contracting or billing entity."
+    },
+    {
+      "label": "CTA",
+      "text": "Discuss cloud or integration work"
+    },
+    {
+      "label": "Href",
+      "text": "/contact/"
+    }
+  ],
+  "C04": [
+    {
+      "label": "Tagline",
+      "text": "Help staff use Copilot on a real task, with clear review boundaries."
+    },
+    {
+      "label": "Body",
+      "text": "At Apeiron Sumus, I delivered Microsoft 365 Copilot enablement as the primary US delivery resource. My approach is Adoption Over Access: access alone is not adoption. Start with a staff task, approved information and a person who can judge whether the result is useful."
+    },
+    {
+      "label": "Fit",
+      "text": "Business owners, department leads and IT or staff champions deciding how to prepare a bounded pilot or support adoption in an existing rollout."
+    },
+    {
+      "label": "Not fit",
+      "text": "A licensing quote, compliance certification, tenant audit, security clearance or promise that AI can make consequential decisions without human review."
+    },
+    {
+      "label": "Inputs",
+      "text": "Bring one staff task, the Copilot experience you use or are considering, the roles involved and up to three gaps. You can use the staff readiness checklist to prepare. Share a summary, not passwords, patient/customer records or private documents."
+    },
+    {
+      "label": "Initial conversation",
+      "text": "We clarify whether the problem is readiness, staff adoption or a wider workflow issue, and whether further work is appropriate. This is not a configuration session, licensing determination or written assessment."
+    },
+    {
+      "label": "Commissioned work",
+      "text": "A readiness assessment, workshop or implementation is separate work. Before it begins, we agree the task or audience, required access and permissions, deliverables, exclusions, review responsibilities and commercial terms. A checklist or conversation does not include those deliverables."
+    },
+    {
+      "label": "Next decision",
+      "text": "Decide whether to resolve gaps internally, discuss a separately scoped engagement or stop. I review enquiries personally and coordinate any agreed contributors. No response time, call slot or delivery date is promised here."
+    },
+    {
+      "label": "Primary CTA",
+      "text": "Discuss your team's Copilot readiness"
+    },
+    {
+      "label": "Href",
+      "text": "/contact/"
+    },
+    {
+      "label": "Secondary CTA",
+      "text": "Get the staff readiness checklist"
+    },
+    {
+      "label": "Href",
+      "text": "/resources/#copilot-staff-readiness"
+    }
+  ],
+  "C05": [
+    {
+      "label": "Tagline",
+      "text": "Understand one workflow before commissioning a change."
+    },
+    {
+      "label": "Body",
+      "text": "When information is copied between tools, follow-up is hard to trace or a process depends on one person, start with the repeated job and the people responsible for it. The first decision is what needs to change, not which AI tool to buy."
+    },
+    {
+      "label": "Fit",
+      "text": "An operational-problem owner with one repeatable process to examine, access to the people who do it and authority to consider a scoped change."
+    },
+    {
+      "label": "Not fit",
+      "text": "A free process redesign, a guaranteed savings estimate, an immediate production fix or an open-ended build inferred from an enquiry."
+    },
+    {
+      "label": "Inputs",
+      "text": "Describe where the process starts and ends, the tools used, who owns each handoff, what goes wrong and what a useful result would look like. Name constraints on access, data and approvals. A non-sensitive example is enough for initial contact; do not send live customer records, credentials or private exports."
+    },
+    {
+      "label": "Initial conversation",
+      "text": "We clarify the problem, responsibilities and fit. No process map, tool recommendation, written diagnostic, build estimate or implementation is included in that conversation."
+    },
+    {
+      "label": "Separately commissioned work",
+      "text": "Depending on the scope we agree, diagnostic work may map the current process, identify a bottleneck, compare suitable tools or approaches and prepare a build estimate. These are possible scope items, not a standard package or promised output. Only the items expressly agreed are included. An estimate depends on its assumptions and is not a fixed quote or authorization to build."
+    },
+    {
+      "label": "Build boundary",
+      "text": "Application development, configuration, migration, third-party costs, ongoing support and production changes are not included unless separately agreed. A build needs its own scope, responsibilities, commercial terms and approval."
+    },
+    {
+      "label": "Next decision",
+      "text": "Decide whether to commission diagnostic work, consider a separately scoped build, handle the issue internally or stop. I review enquiries personally and coordinate agreed team roles."
+    },
+    {
+      "label": "Primary CTA",
+      "text": "Describe one workflow"
+    },
+    {
+      "label": "Href",
+      "text": "/contact/"
+    },
+    {
+      "label": "Secondary CTA",
+      "text": "See the capability stack"
+    },
+    {
+      "label": "Href",
+      "text": "/capabilities/"
+    },
+    {
+      "label": "Proof link",
+      "text": "See the Qualitech case and its delivery status"
+    },
+    {
+      "label": "Href",
+      "text": "/work/qualitech/"
+    }
+  ],
+  "C05A": [
+    {
+      "label": "Heading",
+      "text": "How workflow work is scoped"
+    },
+    {
+      "label": "Step 1 title",
+      "text": "Describe one repeated job"
+    },
+    {
+      "label": "Step 1 body",
+      "text": "Start with its beginning, end, tools, handoffs and failure point. Initial contact is for fit, not a completed process review."
+    },
+    {
+      "label": "Step 2 title",
+      "text": "Agree any diagnostic work"
+    },
+    {
+      "label": "Step 2 body",
+      "text": "If a closer review is useful, agree its inputs, outputs, boundaries and commercial terms first. A process map, bottleneck review, tool recommendation or build estimate is included only if expressly scoped."
+    },
+    {
+      "label": "Step 3 title",
+      "text": "Approve a build separately"
+    },
+    {
+      "label": "Step 3 body",
+      "text": "Agree the implementation, responsible people, data permissions, review and support boundaries before work begins. A diagnostic or estimate does not authorize production changes."
+    },
+    {
+      "label": "Closing heading",
+      "text": "Which repeated job needs attention?"
+    },
+    {
+      "label": "Body",
+      "text": "Send a short outline of one workflow, the tools involved, where it breaks and the result you need. I review enquiries personally. The first conversation clarifies fit; it does not include a written diagnostic, tool recommendation or build estimate. Further work needs an agreed scope and commercial terms."
+    },
+    {
+      "label": "Primary CTA",
+      "text": "Describe one workflow"
+    },
+    {
+      "label": "Href",
+      "text": "/contact/"
+    },
+    {
+      "label": "Secondary CTA",
+      "text": "See workflow engagement boundaries"
+    },
+    {
+      "label": "Href",
+      "text": "/services/#workflow-consultation"
+    }
+  ],
+  "C05B": [
+    {
+      "label": "FAQ question",
+      "text": "What does an engagement look like?"
+    },
+    {
+      "label": "Answer",
+      "text": "Start with one workflow or a defined responsibility gap. Initial contact clarifies fit, not a written assessment or build estimate. If further review is useful, its outputs and commercial terms are agreed first. A build and any ongoing support need their own scope and approval. A process map, bottleneck review, tool recommendation or estimate is included only if expressly agreed."
+    },
+    {
+      "label": "Closing heading",
+      "text": "Know which workflow needs attention?"
+    },
+    {
+      "label": "Body",
+      "text": "Describe the process, the tools, the people responsible and the decision you need help making. If you already have a delivery team, explain the contribution you need instead. I review enquiries personally; the first conversation does not include a diagnostic or implementation."
+    },
+    {
+      "label": "Primary CTA",
+      "text": "Describe a workflow or contribution"
+    },
+    {
+      "label": "Href",
+      "text": "/contact/"
+    },
+    {
+      "label": "Secondary CTA",
+      "text": "Read the workflow engagement boundaries"
+    },
+    {
+      "label": "Href",
+      "text": "/services/#workflow-consultation"
+    }
+  ],
+  "C06": [
+    {
+      "label": "SASSI description",
+      "text": "Customer pre-alerts, warehouse receiving, invoices and shipping information connected through customer and staff portals on Azure. I led scoping, cloud architecture and delivery coordination, with application, design and automation contributors. This is client-platform work, not logistics software offered for sale here."
+    },
+    {
+      "label": "SASSI status",
+      "text": "Client platform; follow-up work ongoing. Evidence: December 2026 project record. Later fixes include team-reported releases, not blanket client acceptance or independently verified performance results."
+    },
+    {
+      "label": "SASSI case link label",
+      "text": "Read the SASSI workflow and responsibilities"
+    },
+    {
+      "label": "Href",
+      "text": "/work/sassi/"
+    },
+    {
+      "label": "Qualitech description",
+      "text": "Work on fragmented departmental workflows, combining automation, a delivered website and portal development. I lead scoping, architecture and delivery coordination alongside automation, application and design contributors. The case distinguishes the active workstreams from the portal, voice and HR work still in development."
+    },
+    {
+      "label": "Qualitech status",
+      "text": "Sales, marketing and operations recorded as active workstreams in the November 2026 owner account; website delivered. Portal, voice and HR are not presented as a completed rollout. Workstream status is not a measured adoption or customer-reach result."
+    },
+    {
+      "label": "Qualitech case link label",
+      "text": "Read the Qualitech workstream boundaries"
+    },
+    {
+      "label": "Href",
+      "text": "/work/qualitech/"
+    },
+    {
+      "label": "EMR description",
+      "text": "A co-founded 3ST product connecting appointments, patient records and consultation notes. I led product scoping, cloud architecture and the V3 rebuild with application and design contributors. The existing product-team account of practice use informs this case, not a new clinical-outcome or performance measurement."
+    },
+    {
+      "label": "EMR status",
+      "text": "V3 launched in 2025; practice use reported by the product team. Evidence: existing product account reviewed December 2026. Current features and plans belong on the 3ST product site."
+    },
+    {
+      "label": "EMR case link label",
+      "text": "Read the EMR architecture and delivery case"
+    },
+    {
+      "label": "Href",
+      "text": "/work/3-stripes-tech/"
+    }
+  ],
+  "C06S": [
+    {
+      "label": "Standfirst",
+      "text": "SASSI needed customer pre-alerts, US warehouse receiving, invoices and onward-shipping information to connect instead of being reconciled across separate messages and spreadsheets. I led scoping, hands-on cloud architecture and delivery coordination, with application, design and automation contributors building the customer and staff workflows."
+    },
+    {
+      "label": "At a glance",
+      "text": "The customer portal brings pre-alerts, invoices and payment information together. The staff portal supports receiving and matching packages. SASSI operates the shipping business; this is a custom client platform, not a logistics product offered for sale through this portfolio."
+    },
+    {
+      "label": "Status note",
+      "text": "Evidence reviewed: December 2026 project record. The platform has delivered customer and staff workflows, with follow-up work ongoing. Later fixes include team-reported releases. This case does not establish blanket client acceptance, independent retesting of every update, current active-user figures or measured time savings."
+    }
+  ],
+  "C06Q": [
+    {
+      "label": "Standfirst",
+      "text": "Qualitech's departmental workflows depended on separate spreadsheets and handoffs. I lead the scoping, architecture and delivery coordination around a shared-data approach, working with automation, application and design contributors. The work combines a delivered website, active automation workstreams and further portal development."
+    },
+    {
+      "label": "Status note",
+      "text": "Evidence: November 2026 owner account, reviewed December 2026. Sales, marketing and operations are recorded as active workstreams; the website rebuild is delivered. The portal, voice and HR work are not a completed rollout. These statuses do not establish measured staff adoption, customer reach, savings or acceptance of every workstream."
+    }
+  ],
+  "C06E": [
+    {
+      "label": "Body",
+      "text": "V3 launched in 2025. I co-founded 3ST and led scoping, cloud architecture and the rebuild with application and design delivery by the team. The product team's existing account reports practice use at ABC Paediatrics for appointments and clinical documentation. Evidence: existing product account reviewed December 2026, not a fresh usage or clinical-outcome measurement."
+    },
+    {
+      "label": "Body",
+      "text": "This case demonstrates product iteration, server-paginated record lists and coordinated technical delivery. It is not a current feature catalogue or a licensing offer. Evaluate current availability and plans on the 3ST product site; patient-portal concepts in the design history are not proof of a released feature."
+    }
+  ],
+  "C07S": [
+    {
+      "label": "Heading",
+      "text": "Need a connected workflow, or a specialist for the team building it?"
+    },
+    {
+      "label": "Body",
+      "text": "For a business problem, describe one workflow, its tools and where information or responsibility breaks down. For an existing delivery team, describe the architecture, integration or coordination contribution you need. This case shows my role and the team's delivery, not a reusable SASSI product or a promise of the same scope for your business."
+    },
+    {
+      "label": "Boundary",
+      "text": "I review enquiries personally. Initial contact clarifies fit. A diagnostic, build estimate or implementation needs a separately agreed scope and commercial terms."
+    },
+    {
+      "label": "Primary CTA",
+      "text": "Describe your workflow or contribution gap"
+    },
+    {
+      "label": "Href",
+      "text": "/contact/"
+    },
+    {
+      "label": "Secondary CTA",
+      "text": "See workflow engagement boundaries"
+    },
+    {
+      "label": "Href",
+      "text": "/services/#workflow-consultation"
+    }
+  ],
+  "C07Q": [
+    {
+      "label": "Heading",
+      "text": "The next step depends on your workflow."
+    },
+    {
+      "label": "Body",
+      "text": "The useful lesson is sequencing: understand the repeated job, decide which information should be shared and agree who owns the result before building more automation. The Qualitech workstreams have different delivery states. They are not a promise that every department can be replaced by one ready-made platform."
+    },
+    {
+      "label": "Boundary",
+      "text": "If you need help with a similar problem, send one process, its current tools, the handoff that breaks and the result you need. If you already have a team, name the specialist responsibility you want covered. I review enquiries personally. Initial contact is for fit, not a process map, build estimate or production change. Further work needs its own scope and commercial terms."
+    },
+    {
+      "label": "Primary CTA",
+      "text": "Describe one workflow or team need"
+    },
+    {
+      "label": "Href",
+      "text": "/contact/"
+    },
+    {
+      "label": "Secondary CTA",
+      "text": "Read the workflow engagement boundaries"
+    },
+    {
+      "label": "Href",
+      "text": "/services/#workflow-consultation"
+    }
+  ],
+  "C07E": [
+    {
+      "label": "Heading",
+      "text": "Evaluating clinic software, or the work behind it?"
+    },
+    {
+      "label": "Product body",
+      "text": "For your clinic, create an account on the 3ST product site and review current plans there. A demo or setup conversation is optional, not a prerequisite for account creation. This portfolio does not set plan prices, limits or terms."
+    },
+    {
+      "label": "Primary CTA",
+      "text": "Create a 3ST account"
+    },
+    {
+      "label": "Href",
+      "text": "https://www.3stripestech.com/signup"
+    },
+    {
+      "label": "Secondary CTA",
+      "text": "View current 3ST plans"
+    },
+    {
+      "label": "Href",
+      "text": "https://www.3stripestech.com/pricing"
+    },
+    {
+      "label": "Optional help CTA",
+      "text": "Ask 3ST about rollout"
+    },
+    {
+      "label": "Href",
+      "text": "https://www.3stripestech.com/contact"
+    },
+    {
+      "label": "Specialist body",
+      "text": "For architecture, integration or delivery responsibility alongside your team, describe the contribution you need through this portfolio. I review those enquiries personally. Initial contact does not include an assessment, design or implementation; commissioned work needs an agreed scope and commercial terms."
+    },
+    {
+      "label": "Specialist CTA",
+      "text": "Discuss a specialist contribution"
+    },
+    {
+      "label": "Href",
+      "text": "/contact/"
+    }
+  ],
+  "C08": [
+    {
+      "label": "Heading",
+      "text": "Choose the next decision, not a generic sales call."
+    },
+    {
+      "label": "Body",
+      "text": "For an operational problem, start with the workflow engagement boundaries. For a specialist contribution, describe your team and the responsibility gap. For clinic software, go directly to 3ST. The cases explain my responsibility and each project's status; they are not a promise of identical scope or outcomes."
+    },
+    {
+      "label": "Link 1",
+      "text": "Read workflow engagement boundaries"
+    },
+    {
+      "label": "Href",
+      "text": "/services/#workflow-consultation"
+    },
+    {
+      "label": "Link 2",
+      "text": "Discuss a specialist contribution"
+    },
+    {
+      "label": "Href",
+      "text": "/contact/"
+    },
+    {
+      "label": "Link 3",
+      "text": "Create a 3ST account"
+    },
+    {
+      "label": "Href",
+      "text": "https://www.3stripestech.com/signup"
+    }
+  ],
+  "C09": [
+    {
+      "label": "Heading",
+      "text": "Portfolio, ARC and 3ST: different doorways."
+    },
+    {
+      "label": "Body",
+      "text": "This portfolio is the home for my professional work, case studies and writing. Use it to discuss an operational problem or a specialist contribution. ARC Cloud Consulting is my consulting identity, not a new owner for every project shown here. 3 Stripes Technologies is a separate business and the product destination for its EMR."
+    },
+    {
+      "label": "Product helper",
+      "text": "For the EMR, create an account at 3ST; its product site carries current plans. Demo and setup help are optional."
+    },
+    {
+      "label": "Product CTA",
+      "text": "Create a 3ST account"
+    },
+    {
+      "label": "Href",
+      "text": "https://www.3stripestech.com/signup"
+    },
+    {
+      "label": "Plans CTA",
+      "text": "View current 3ST plans"
+    },
+    {
+      "label": "Href",
+      "text": "https://www.3stripestech.com/pricing"
+    },
+    {
+      "label": "Engagement boundary",
+      "text": "For new consulting or delivery work, the contracting and billing entity is agreed for the engagement before work begins. An enquiry does not transfer a client, contract or past project's ownership."
+    }
+  ],
+  "C09A": [
+    {
+      "label": "Delivery 1",
+      "text": "I lead the problem definition, architecture and delivery coordination. ARC is my consulting identity. Each case states the actual project context and responsibility; a shared delivery team does not make all projects ARC builds or 3ST products."
+    },
+    {
+      "label": "Delivery 2",
+      "text": "Individual contribution and team delivery are different arrangements. We agree the design, development and automation roles, approval responsibilities and handover expectations for the specific engagement before work begins."
+    },
+    {
+      "label": "Delivery 3",
+      "text": "Cloud design includes cost and operating constraints. Any ongoing support needs an agreed scope and commercial terms; it is not included merely because a platform is built on Azure."
+    },
+    {
+      "label": "Embedded FAQ",
+      "text": "It describes working with the people responsible for the system, not an automatic retainer or unrestricted support access. Ongoing support is a separate scope and commercial decision. Initial contact does not include implementation or commit either side to continuing work."
+    },
+    {
+      "label": "Method",
+      "text": "Embedded, not transactional: understand the client's workflow and responsibilities, then agree the contribution and handover. Centralise first, automate second. Ongoing support is separately agreed, not an automatic part of every engagement."
+    }
+  ],
+  "C10": [
+    {
+      "label": "Question",
+      "text": "Does the first conversation include a process map or assessment?"
+    },
+    {
+      "label": "Answer",
+      "text": "No. It clarifies the problem, fit and responsibility. A process map, bottleneck review, tool recommendation, build estimate, Copilot assessment or written design is separate work and is included only if expressly agreed in scope and commercial terms. A build needs a separate approval."
+    },
+    {
+      "label": "Question",
+      "text": "Do I need to contact Antonio before trying 3ST's EMR?"
+    },
+    {
+      "label": "Answer",
+      "text": "No. Create an account on the 3ST product site and review current plans there. Demo and setup help are optional. Portfolio contact is for consulting, delivery work or a specialist contribution, not a compulsory step in the product signup path."
+    }
+  ],
+  "C11": [
+    {
+      "label": "Heading",
+      "text": "What to include in your enquiry"
+    },
+    {
+      "label": "Operational problem",
+      "text": "Describe one repeated job, where it starts and ends, the tools used, the handoff that breaks and the result you need. Say who owns the process and who can approve a change."
+    },
+    {
+      "label": "Specialist or team contribution",
+      "text": "Describe your existing team, the architecture, integration or delivery responsibility you need covered, the relevant constraints and who owns implementation and approval. You can use the existing Specialist contracting subject choice for individual work."
+    },
+    {
+      "label": "Copilot readiness",
+      "text": "Include one staff task, the Copilot experience you use or are considering, the roles involved and up to three gaps. The staff readiness checklist can help you prepare."
+    },
+    {
+      "label": "Checklist link label",
+      "text": "Get the staff readiness checklist"
+    },
+    {
+      "label": "Href",
+      "text": "/resources/#copilot-staff-readiness"
+    },
+    {
+      "label": "Privacy line",
+      "text": "A short summary is enough. Do not send passwords, patient/customer records, private documents or account exports."
+    },
+    {
+      "label": "Product line",
+      "text": "Looking for the EMR for your clinic? Create an account at 3ST and review current plans there. Demo and setup help are optional."
+    },
+    {
+      "label": "Product CTA",
+      "text": "Create a 3ST account"
+    },
+    {
+      "label": "Href",
+      "text": "https://www.3stripestech.com/signup"
+    },
+    {
+      "label": "Plans CTA",
+      "text": "View current 3ST plans"
+    },
+    {
+      "label": "Href",
+      "text": "https://www.3stripestech.com/pricing"
+    }
+  ],
+  "C11A": [
+    {
+      "label": "Heading",
+      "text": "What happens next"
+    },
+    {
+      "label": "Body",
+      "text": "I review project enquiries personally. If there is a fit, we can arrange a conversation to clarify the problem, roles and next decision. That conversation does not include a written diagnostic, process map, build estimate, technical assessment or implementation. Any commissioned work needs an agreed scope and commercial terms first. No response time or delivery date is promised here."
+    },
+    {
+      "label": "Existing discovery-card body replacement",
+      "text": "Use an initial conversation to clarify the problem, the responsibility you need covered and whether separately scoped work makes sense. It is not a diagnostic, process-design session or commitment to implementation."
+    }
+  ]
+}

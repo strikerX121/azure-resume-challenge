@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { CASE_STUDIES } from '../data/internal-links';
+import decisionProof from '../data/decision-proof.json';
 
 /**
  * /capabilities: the automation and integration hub.
@@ -50,15 +51,24 @@ const proofStack = [
   },
   {
     ...CASE_STUDIES.qualitech,
-    result: 'Sales, marketing and operations automation are active, and the website rebuild is delivered. Voice calling, the department portal and HR remain in development. I lead scoping, architecture and delivery alongside Hamza on automation and portal development and Rakib on design.',
+    href: '/work/qualitech/',
+    blurb: decisionProof.qualitech.desc,
+    result: decisionProof.qualitech.status,
+    linkLabel: decisionProof.qualitech.linkLabel,
   },
   {
     ...CASE_STUDIES.sassi,
-    result: 'A package-forwarding business run on WhatsApp, spreadsheets and phone calls rebuilt as a full-stack Azure platform, with a user base the client reported at 200+, AI-assisted support ticketing, and separate client and admin portals.',
+    href: '/work/sassi/',
+    blurb: decisionProof.sassi.desc,
+    result: decisionProof.sassi.status,
+    linkLabel: decisionProof.sassi.linkLabel,
   },
   {
     ...CASE_STUDIES.threeStripes,
-    result: 'A cloud EMR built for Caribbean healthcare providers, running near-paperless consultations at the practice scale the client reported. Measured during the V3 rollout: server-driven pagination took a core workflow from 5–10 seconds to under one, and adding a WAF layer dropped sustained CPU from 80–100% to 30–40%.',
+    href: '/work/3-stripes-tech/',
+    blurb: decisionProof.emr.desc,
+    result: decisionProof.emr.status,
+    linkLabel: decisionProof.emr.linkLabel,
   },
   {
     ...CASE_STUDIES.wiman,
@@ -69,15 +79,15 @@ const proofStack = [
 const deliveryModel = [
   {
     title: 'Embedded, not transactional',
-    body: 'ARC Cloud Consulting operates inside the client\'s business as a technical partner rather than an outside vendor delivering and leaving. Qualitech does not have an IT department; they have ARC.',
+    body: "I lead the problem definition, architecture and delivery coordination. ARC is my consulting identity. Each case states the actual project context and responsibility; a shared delivery team does not make all projects ARC builds or 3ST products.",
   },
   {
     title: 'A delivery team, not a single consultant',
-    body: 'Architecture and account ownership, automation and portal engineering, UI/UX design, and full-stack development across a remote team spanning Trinidad, Bangladesh and beyond. Design happens before the build, not after it.',
+    body: "Individual contribution and team delivery are different arrangements. We agree the design, development and automation roles, approval responsibilities and handover expectations for the specific engagement before work begins.",
   },
   {
     title: 'Azure-backed, cost-aware',
-    body: '11+ years in cloud infrastructure and 20+ Microsoft Solution Assessments behind the architecture decisions, including cost modelling, right-sizing and TCO work, so the platform does not quietly become the biggest line item.',
+    body: "Cloud design includes cost and operating constraints. Any ongoing support needs an agreed scope and commercial terms; it is not included merely because a platform is built on Azure.",
   },
 ];
 
@@ -96,7 +106,7 @@ const faqs = [
   },
   {
     q: 'What does an engagement look like?',
-    a: 'A scoped architecture engagement first, mapping the current process, the data and the sequence of work, then a phased build, then ongoing support if the platform needs continued delivery. Phasing matters: proving the automation logic before the full migration is what keeps the build honest.',
+    a: "Start with one workflow or a defined responsibility gap. Initial contact clarifies fit, not a written assessment or build estimate. If further review is useful, its outputs and commercial terms are agreed first. A build and any ongoing support need their own scope and approval. A process map, bottleneck review, tool recommendation or estimate is included only if expressly agreed.",
   },
   {
     q: 'Do you work outside the Caribbean?',
@@ -234,7 +244,7 @@ const faqSchema = {
             <h3 style="font-family:var(--font-display);font-size:1.25rem;font-weight:700;color:var(--color-text);margin:0 0 0.5rem;">{item.label}</h3>
             <p style="font-size:0.9375rem;color:var(--color-accent);margin:0 0 0.875rem;font-weight:500;">{item.blurb}</p>
             <p style="font-size:0.9375rem;color:var(--color-text-muted);line-height:1.7;margin:0 0 1rem;">{item.result}</p>
-            <span style="font-size:0.875rem;font-weight:600;color:var(--color-accent);">Read the case study &rarr;</span>
+            <span style="font-size:0.875rem;font-weight:600;color:var(--color-accent);">{item.linkLabel ?? 'Read the case study'} &rarr;</span>
           </a>
         ))}
       </div>
@@ -268,7 +278,7 @@ const faqSchema = {
         <p style="font-size:0.9375rem;color:var(--color-text-muted);line-height:1.7;margin:0 0 1rem;">
           Copilot readiness and adoption is its own engagement. At Apeiron Sumus, I completed 95 customer engagements in FY26 and trained 2,574+ professionals as the primary US delivery resource for a Microsoft 365 Copilot enablement programme. Changing how your team uses the tools they already have is a different job from rebuilding how the work flows.
         </p>
-        <a href="/services" style="font-size:0.9375rem;font-weight:600;color:var(--color-accent);text-decoration:none;">See AI Adoption &amp; Copilot Enablement &rarr;</a>
+        <a href="/services/#copilot-enablement" style="font-size:0.9375rem;font-weight:600;color:var(--color-accent);text-decoration:none;">See AI Adoption &amp; Copilot Enablement &rarr;</a>
       </div>
     </div>
   </section>
@@ -294,12 +304,17 @@ const faqSchema = {
   <!-- CTA -->
   <section style="background:var(--color-surface);border-top:1px solid var(--color-border);padding:5rem 1.5rem;">
     <div style="max-width:1000px;margin:0 auto;text-align:center;">
-      <h2 class="reveal" style="font-family:var(--font-display);font-size:2rem;font-weight:800;margin-bottom:1rem;">Still running the business on spreadsheets?</h2>
-      <p class="reveal" style="color:var(--color-text-muted);margin-bottom:1.75rem;max-width:560px;margin-left:auto;margin-right:auto;">Tell me what the current process looks like and where it breaks. That conversation is usually enough to tell whether this is a scoping engagement or a bigger build.</p>
-      <a class="reveal" href="/contact" data-track="project_enquiry_intent" data-track-context="capabilities-cta" style="background:var(--color-accent-strong);color:#fff;padding:0.9375rem 2.25rem;border-radius:8px;font-weight:600;text-decoration:none;font-size:1rem;display:inline-block;transition:background 0.2s;" onmouseover="this.style.background='var(--color-accent-strong-hover)'" onmouseout="this.style.background='var(--color-accent-strong)'">
-        Get in Touch
+      <h2 class="reveal" style="font-family:var(--font-display);font-size:2rem;font-weight:800;margin-bottom:1rem;">Know which workflow needs attention?</h2>
+      <p class="reveal" style="color:var(--color-text-muted);margin-bottom:1.75rem;max-width:560px;margin-left:auto;margin-right:auto;">Describe the process, the tools, the people responsible and the decision you need help making. If you already have a delivery team, explain the contribution you need instead. I review enquiries personally; the first conversation does not include a diagnostic or implementation.</p>
+      <a class="reveal" href="/contact/" data-track="project_enquiry_intent" data-track-context="capabilities-cta" style="background:var(--color-accent-strong);color:#fff;padding:0.9375rem 2.25rem;border-radius:8px;font-weight:600;text-decoration:none;font-size:1rem;display:inline-block;transition:background 0.2s;" onmouseover="this.style.background='var(--color-accent-strong-hover)'" onmouseout="this.style.background='var(--color-accent-strong)'">
+        Describe a workflow or contribution
       </a>
+      <p style="margin-top:1.5rem;"><a class="text-link" href="/services/#workflow-consultation">Read the workflow engagement boundaries</a></p>
     </div>
   </section>
 
 </BaseLayout>
+
+<style>
+  @media (max-width: 640px) { [style*="minmax(280px,1fr)"] { grid-template-columns: minmax(0, 1fr) !important; } }
+</style>

@@ -1,0 +1,17 @@
+{
+  "sassi": {
+    "desc": "Customer pre-alerts, warehouse receiving, invoices and shipping information connected through customer and staff portals on Azure. I led scoping, cloud architecture and delivery coordination, with application, design and automation contributors. This is client-platform work, not logistics software offered for sale here.",
+    "status": "Client platform; follow-up work ongoing. Evidence: December 2026 project record. Later fixes include team-reported releases, not blanket client acceptance or independently verified performance results.",
+    "linkLabel": "Read the SASSI workflow and responsibilities"
+  },
+  "qualitech": {
+    "desc": "Work on fragmented departmental workflows, combining automation, a delivered website and portal development. I lead scoping, architecture and delivery coordination alongside automation, application and design contributors. The case distinguishes the active workstreams from the portal, voice and HR work still in development.",
+    "status": "Sales, marketing and operations recorded as active workstreams in the November 2026 owner account; website delivered. Portal, voice and HR are not presented as a completed rollout. Workstream status is not a measured adoption or customer-reach result.",
+    "linkLabel": "Read the Qualitech workstream boundaries"
+  },
+  "emr": {
+    "desc": "A co-founded 3ST product connecting appointments, patient records and consultation notes. I led product scoping, cloud architecture and the V3 rebuild with application and design contributors. The existing product-team account of practice use informs this case, not a new clinical-outcome or performance measurement.",
+    "status": "V3 launched in 2025; practice use reported by the product team. Evidence: existing product account reviewed December 2026. Current features and plans belong on the 3ST product site.",
+    "linkLabel": "Read the EMR architecture and delivery case"
+  }
+}
