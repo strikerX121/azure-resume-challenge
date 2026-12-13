@@ -15,6 +15,7 @@ parser.add_argument('--base', default='http://127.0.0.1:4331')
 parser.add_argument('--artifacts', required=True)
 parser.add_argument('--baseline', action='store_true')
 parser.add_argument('--tracking-only', action='store_true')
+parser.add_argument('--no-submit', action='store_true', help='Skip all form interactions; retain link, layout and privacy checks.')
 args = parser.parse_args()
 base_url = urlparse(args.base)
 if base_url.scheme != 'http' or base_url.hostname not in ('127.0.0.1', 'localhost') or base_url.port != 4331 or base_url.path or base_url.query or base_url.fragment or base_url.username or base_url.password:
@@ -107,55 +108,65 @@ with sync_playwright() as p:
     records.append({'test': 'internal-contact-navigation', 'addedEvents': len(events(page)) - before})
     if not args.baseline:
         assert len(events(page)) == before
-    before = len(events(page))
-    page.locator('#contact-form button').click()
-    records.append({'test': 'invalid-compose-click', 'addedEvents': len(events(page)) - before})
-    if not args.baseline:
-        assert len(events(page)) == before
-    # Valid draft uses the real submit handler. The browser is sandboxed and all
-    # network traffic blocked; no external application handler is registered.
-    page.locator('#name').fill('Local verification')
-    page.locator('#email').fill('local@example.invalid')
-    page.locator('#message').fill('Local verification only, never sent.')
-    before = len(events(page))
-    page.locator('#contact-form button').click()
-    deadline = time.monotonic() + 8
-    while not args.baseline and time.monotonic() < deadline and not any(e.get('ep.context') == 'contact-compose' for e in custom_collect(collect)):
-        page.wait_for_timeout(100)
-    assert 'Nothing has been sent yet' in page.locator('#form-status').inner_text()
-    if not args.baseline:
-        assert len(events(page)) == before + 1
-        assert events(page)[-1]['params'] == {'context': 'contact-compose', 'method': 'email'}
-        # Unedited valid resubmits reopen the same draft but do not recount it.
+    if not args.no_submit:
+        before = len(events(page))
         page.locator('#contact-form button').click()
-        page.locator('#contact-form button').click()
-        assert len(events(page)) == before + 1
-        # An edit starts a new interaction; invalid submits still never count.
-        page.locator('#email').fill('invalid')
-        page.locator('#contact-form button').click()
-        assert len(events(page)) == before + 1
+        records.append({'test': 'invalid-compose-click', 'addedEvents': len(events(page)) - before})
+        if not args.baseline:
+            assert len(events(page)) == before
+    if not args.no_submit:
+        # Valid draft uses the real submit handler. The browser is sandboxed and all
+        # network traffic blocked; no external application handler is registered.
+        page.locator('#name').fill('Local verification')
         page.locator('#email').fill('local@example.invalid')
-        page.locator('#message').fill('Another local draft, never sent.')
+        page.locator('#message').fill('Local verification only, never sent.')
+        before = len(events(page))
         page.locator('#contact-form button').click()
-        page.locator('#contact-form button').click()
-        assert len(events(page)) == before + 2
-        wait_transport(page, collect, 5)
-        records.append({'test': 'compose-interaction-dedup', 'composeEvents': [e for e in events(page) if e['params'].get('context') == 'contact-compose']})
-    assert all('local@example.invalid' not in json.dumps(e) for e in events(page))
-    records.append({'test': 'collect-contact', 'transportEvents': custom_collect(collect), 'blockedHosts': sorted(set(urlparse(u).netloc for u in blocked)), 'events': events(page)})
-    if not args.baseline:
-        encoded = json.dumps(collect)
-        for method in ['email', 'whatsapp', 'booking']:
-            assert 'ep.method=' + method in encoded, ('Missing real collect method', method)
-        assert 'contact_intent' in encoded
-        assert 'local%40example.invalid' not in encoded
+        deadline = time.monotonic() + 8
+        while not args.baseline and time.monotonic() < deadline and not any(e.get('ep.context') == 'contact-compose' for e in custom_collect(collect)):
+            page.wait_for_timeout(100)
+        assert 'Nothing has been sent yet' in page.locator('#form-status').inner_text()
+        if not args.baseline:
+            assert len(events(page)) == before + 1
+            assert events(page)[-1]['params'] == {'context': 'contact-compose', 'method': 'email'}
+            # Unedited valid resubmits reopen the same draft but do not recount it.
+            page.locator('#contact-form button').click()
+            page.locator('#contact-form button').click()
+            assert len(events(page)) == before + 1
+            # An edit starts a new interaction; invalid submits still never count.
+            page.locator('#email').fill('invalid')
+            page.locator('#contact-form button').click()
+            assert len(events(page)) == before + 1
+            page.locator('#email').fill('local@example.invalid')
+            page.locator('#message').fill('Another local draft, never sent.')
+            page.locator('#contact-form button').click()
+            page.locator('#contact-form button').click()
+            assert len(events(page)) == before + 2
+            wait_transport(page, collect, 5)
+            records.append({'test': 'compose-interaction-dedup', 'composeEvents': [e for e in events(page) if e['params'].get('context') == 'contact-compose']})
+        assert all('local@example.invalid' not in json.dumps(e) for e in events(page))
+        records.append({'test': 'collect-contact', 'transportEvents': custom_collect(collect), 'blockedHosts': sorted(set(urlparse(u).netloc for u in blocked)), 'events': events(page)})
+        if not args.baseline:
+            encoded = json.dumps(collect)
+            for method in ['email', 'whatsapp', 'booking']:
+                assert 'ep.method=' + method in encoded, ('Missing real collect method', method)
+            assert 'contact_intent' in encoded
+            assert 'local%40example.invalid' not in encoded
+            assert custom_collect(collect) == [
+                {'en': 'contact_intent', 'ep.context': 'contact-fallback-email', 'ep.method': 'email'},
+                {'en': 'contact_intent', 'ep.context': 'contact-hero-whatsapp', 'ep.method': 'whatsapp'},
+                {'en': 'contact_intent', 'ep.context': 'contact-hero-booking', 'ep.method': 'booking'},
+                {'en': 'contact_intent', 'ep.context': 'contact-compose', 'ep.method': 'email'},
+                {'en': 'contact_intent', 'ep.context': 'contact-compose', 'ep.method': 'email'},
+            ], custom_collect(collect)
+    else:
+        wait_transport(page, collect, 3)
         assert custom_collect(collect) == [
-            {'en': 'contact_intent', 'ep.context': 'contact-fallback-email', 'ep.method': 'email'},
-            {'en': 'contact_intent', 'ep.context': 'contact-hero-whatsapp', 'ep.method': 'whatsapp'},
-            {'en': 'contact_intent', 'ep.context': 'contact-hero-booking', 'ep.method': 'booking'},
-            {'en': 'contact_intent', 'ep.context': 'contact-compose', 'ep.method': 'email'},
-            {'en': 'contact_intent', 'ep.context': 'contact-compose', 'ep.method': 'email'},
-        ], custom_collect(collect)
+            {'en':'contact_intent','ep.context':'contact-fallback-email','ep.method':'email'},
+            {'en':'contact_intent','ep.context':'contact-hero-whatsapp','ep.method':'whatsapp'},
+            {'en':'contact_intent','ep.context':'contact-hero-booking','ep.method':'booking'},
+        ]
+        records.append({'test':'compose-not-exercised','reason':'Explicit no-submit boundary; source and DOM parity checked separately.'})
     context.close()
 
     context, page, collect, blocked = setup(accept_downloads=True)
@@ -188,7 +199,7 @@ with sync_playwright() as p:
         for path in pages:
             context, page, collect, blocked = setup()
             page.goto(args.base + path)
-            for link in page.locator('a[data-track="project_enquiry_intent"][href="/contact"]').all():
+            for link in page.locator('a[data-track="project_enquiry_intent"][href="/contact"],a[data-track="project_enquiry_intent"][href="/contact/"]').all():
                 before = len(events(page))
                 expected_context = link.get_attribute('data-track-context')
                 link.click()
@@ -214,17 +225,18 @@ with sync_playwright() as p:
         records.append({'test': 'hero-sidebar-fallback-contexts', 'collect': custom_collect(collect)})
         context.close()
 
-        context, page, collect, blocked = setup()
-        for repeat in range(2):
-            page.goto(args.base + '/contact/')
-            page.locator('#name').fill('Local reload test')
-            page.locator('#email').fill('reload@example.invalid')
-            page.locator('#message').fill('Local only.')
-            page.locator('#contact-form button').click()
-            page.locator('#contact-form button').click()
-            assert len(events(page)) == 1
-        records.append({'test': 'compose-new-page-resets-interaction', 'pageLoads': 2, 'eventsPerLoad': 1})
-        context.close()
+        if not args.no_submit:
+            context, page, collect, blocked = setup()
+            for repeat in range(2):
+                page.goto(args.base + '/contact/')
+                page.locator('#name').fill('Local reload test')
+                page.locator('#email').fill('reload@example.invalid')
+                page.locator('#message').fill('Local only.')
+                page.locator('#contact-form button').click()
+                page.locator('#contact-form button').click()
+                assert len(events(page)) == 1
+            records.append({'test': 'compose-new-page-resets-interaction', 'pageLoads': 2, 'eventsPerLoad': 1})
+            context.close()
 
     for signal in ['globalPrivacyControl', 'doNotTrack', 'msDoNotTrack']:
         context, page, collect, blocked = setup()
@@ -233,10 +245,11 @@ with sync_playwright() as p:
         page.goto(args.base + '/contact/')
         page.wait_for_timeout(400)
         page.locator('a[href^="mailto:"]').first.click()
-        page.locator('#name').fill('Local privacy check')
-        page.locator('#email').fill('private@example.invalid')
-        page.locator('#message').fill('Local only, never sent.')
-        page.locator('#contact-form button').click()
+        if not args.no_submit:
+            page.locator('#name').fill('Local privacy check')
+            page.locator('#email').fill('private@example.invalid')
+            page.locator('#message').fill('Local only, never sent.')
+            page.locator('#contact-form button').click()
         page.wait_for_timeout(100)
         assert events(page) == []
         contact_events = events(page)
@@ -337,7 +350,7 @@ with sync_playwright() as p:
             context.close()
     browser.close()
 
-result = {'base': args.base, 'baseline': args.baseline, 'tagSha256': hashlib.sha256(tag).hexdigest(), 'browser': 'Chromium via Playwright', 'records': records, 'pageErrors': errors}
+result = {'base': args.base, 'baseline': args.baseline, 'tagSha256': hashlib.sha256(tag).hexdigest(), 'browser': 'Chromium via Playwright', 'records': records, 'pageErrors': errors, 'formsSubmitted': not args.no_submit}
 (out / ('baseline-checks.json' if args.baseline else 'candidate-checks.json')).write_text(json.dumps(result, indent=2))
 assert errors == [], errors
 print(json.dumps({'baseline': args.baseline, 'records': len(records), 'pageErrors': len(errors), 'result': 'PASS'}))

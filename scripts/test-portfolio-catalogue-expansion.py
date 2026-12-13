@@ -49,7 +49,7 @@ class CatalogueExpansion(unittest.TestCase):
                      'Qiara AI Voice Calling', 'QT Digital Portal', 'HR Module', 'Delivered',
                      'In Development', 'Centralise first. Automate second.', 'The Client', 'The Problem']:
             self.assertIn(text, p.visible)
-        self.assertTrue(any(a.get('href') == '/contact' and a.get('data-track-context') == 'work-qualitech-cta' for a in p.links))
+        self.assertTrue(any(a.get('href') == '/contact/' and a.get('data-track-context') == 'work-qualitech-cta' for a in p.links))
 
     def test_accounting_case_study(self):
         route = 'work/accounting-practice-website'
@@ -119,16 +119,29 @@ class CatalogueExpansion(unittest.TestCase):
         for name in ['src/pages/work/sassi.astro', 'src/pages/work/3-stripes-tech.astro',
                      'src/pages/about.astro', 'src/pages/resume.astro', 'src/data/continuing-learning.ts',
                      'src/pages/contact.astro', 'src/layouts/BaseLayout.astro', 'package-lock.json']:
-            before = subprocess.check_output(['git', 'show', 'HEAD:' + name], cwd=ROOT)
+            before = subprocess.check_output(['git', 'show', 'c3d90b66142f6be7069c75adceb1633943261d4b:' + name], cwd=ROOT)
             current = (ROOT / name).read_bytes().replace(bytes([13, 10]), bytes([10]))
             before = before.replace(bytes([13, 10]), bytes([10]))
             if name == 'src/pages/contact.astro':
-                # Only the approved adjacent, non-interactive Phase 1 context may
-                # differ. Form, fields, scripts, booking and fallback stay exact.
-                pattern = rb'        <section aria-labelledby="copilot-contact-context">.*?</section>\n\n'
-                current = re.sub(pattern, b'', current, flags=re.S)
-                before = re.sub(pattern, b'', before, flags=re.S)
-            self.assertEqual(current, before, name)
+                # Phase 2 replaces guidance, not form, script or channel configuration.
+                for pattern in [rb'<form.*?</form>', rb'<script>.*?</script>', rb'<div class="fallback">.*?</div>']:
+                    actual = re.search(pattern, current, re.S)
+                    expected = re.search(pattern, before, re.S)
+                    assert actual is not None and expected is not None
+                    self.assertEqual(actual.group(), expected.group(), name)
+                anchors = lambda content: re.findall(rb'<a\b[^>]*(?:calendar.app.google|mailto:|api.whatsapp.com)[^>]*>', content)
+                self.assertEqual(anchors(current), anchors(before), name)
+            elif name == 'src/pages/work/sassi.astro':
+                # Detailed responsibilities and delivered engineering stay untouched.
+                start = b'<h2>Responsibilities</h2>'
+                end = b'  <!-- DESIGN CONTRIBUTOR -->'
+                self.assertEqual(current[current.index(start):current.index(end)], before[before.index(start):before.index(end)], name)
+            elif name == 'src/pages/work/3-stripes-tech.astro':
+                self.assertEqual(current.split(b'---')[1], before.split(b'---')[1], name)
+                for start, end in [(b'  <!-- TEAM -->', b'  <!-- MAIN CONTENT -->'), (b'  <!-- MAIN CONTENT -->', b'  <!-- CTA -->')]:
+                    self.assertEqual(current[current.index(start):current.index(end)], before[before.index(start):before.index(end)], name)
+            else:
+                self.assertEqual(current, before, name)
         for route in ['work/sassi', 'work/3-stripes-tech']:
             self.assertIn('Naeem', Page(route).visible)
             self.assertIn('Rakib', Page(route).visible)

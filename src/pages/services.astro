@@ -7,12 +7,15 @@ const services = [
   {
     num: '01',
     label: 'ARC Cloud Consulting',
-    tagline: 'Cloud transformation for Caribbean businesses.',
-    desc: 'End-to-end Azure architecture, cloud migration, AI automation, and custom software. Remote-first delivery team covering full-stack development, UX/UI design, n8n automation, and WordPress.',
-    for: 'Regional SMBs, enterprises moving to cloud, businesses wanting AI/automation.',
-    engagement: 'Project-based or monthly retainer.',
-    cta: 'Book a Discovery Call',
-    href: '/contact',
+    tagline: 'Cloud architecture, integration and technical delivery.',
+    desc: 'ARC is my consulting identity for cloud and integration work. Start with the business problem or the technical responsibility you need covered, rather than assuming you need a complete platform build.',
+    for: 'Businesses needing a bounded cloud or integration engagement, or teams needing architecture and technical delivery input.',
+    notFit: 'An open-ended support obligation, an assumed delivery slot or changes to production before scope and approvals are agreed.',
+    inputs: 'Describe the current systems, the problem, the people responsible and the decision you need to make. Do not send credentials or private records.',
+    engagement: 'Initial contact clarifies fit. Any assessment, implementation or ongoing support is separately scoped and commercially agreed. Contact through this portfolio does not select a contracting or billing entity.',
+    engagementLabel: 'Engagement boundary',
+    cta: 'Discuss cloud or integration work',
+    href: '/contact/',
   },
   {
     num: '02',
@@ -31,23 +34,45 @@ const services = [
   {
     num: '03',
     label: 'AI Adoption & Copilot Enablement',
-    tagline: 'Microsoft Copilot training that actually drives adoption.',
-    desc: 'I served as the primary US delivery resource for the Microsoft 365 Copilot workshop programme, training 2,574+ professionals across banking, healthcare, government, education, and manufacturing in a single year. I bring that exact program to Caribbean businesses: Copilot readiness assessments, adoption workshops, and secure AI productivity enablement. Built on a simple principle: Adoption Over Access. Giving your team AI tools is easy. Getting them to actually use them is the work.',
-    for: 'Teams rolling out Microsoft Copilot, SMB owners, department leads.',
-    engagement: 'Workshop series, readiness assessments, or ongoing enablement programs.',
+    tagline: 'Help staff use Copilot on a real task, with clear review boundaries.',
+    desc: 'At Apeiron Sumus, I delivered Microsoft 365 Copilot enablement as the primary US delivery resource. My approach is Adoption Over Access: access alone is not adoption. Start with a staff task, approved information and a person who can judge whether the result is useful.',
+    for: 'Business owners, department leads and IT or staff champions deciding how to prepare a bounded pilot or support adoption in an existing rollout.',
+    notFit: 'A licensing quote, compliance certification, tenant audit, security clearance or promise that AI can make consequential decisions without human review.',
+    inputs: 'Bring one staff task, the Copilot experience you use or are considering, the roles involved and up to three gaps. You can use the staff readiness checklist to prepare. Share a summary, not passwords, patient/customer records or private documents.',
+    engagement: 'We clarify whether the problem is readiness, staff adoption or a wider workflow issue, and whether further work is appropriate. This is not a configuration session, licensing determination or written assessment.',
+    engagementLabel: 'Initial conversation',
+    boundaries: [
+      { label: 'Commissioned work', text: 'A readiness assessment, workshop or implementation is separate work. Before it begins, we agree the task or audience, required access and permissions, deliverables, exclusions, review responsibilities and commercial terms. A checklist or conversation does not include those deliverables.' },
+      { label: 'Next decision', text: 'Decide whether to resolve gaps internally, discuss a separately scoped engagement or stop. I review enquiries personally and coordinate any agreed contributors. No response time, call slot or delivery date is promised here.' },
+    ],
     cta: "Discuss your team's Copilot readiness",
     href: '/contact/',
     id: 'copilot-enablement',
+    secondaryCta: 'Get the staff readiness checklist',
+    secondaryHref: '/resources/#copilot-staff-readiness',
   },
   {
     num: '04',
     label: 'AI Operations Architecture',
-    tagline: 'AI consulting and business process automation for operations that still run on spreadsheets.',
-    desc: 'Most businesses do not have an AI problem, they have an operations problem: the data lives in seven spreadsheets, the follow-up lives in WhatsApp, and nothing has history. This is the engagement that fixes the order of operations: centralise the data first, then layer automation and AI-assisted workflows on top of a real source of truth. Business process automation, automation-backed portals, AI support systems, and AI agent work on Azure and n8n. Built the same way as the live systems behind Enterprise Apps Masterview, QT Digital, and SASSI.',
-    for: 'Operations leaders, MDs, and teams past the point where spreadsheets hold up.',
-    engagement: 'Scoped architecture engagement, then phased build or monthly retainer.',
-    cta: 'See the Capability Stack',
-    href: '/capabilities',
+    tagline: 'Understand one workflow before commissioning a change.',
+    desc: 'When information is copied between tools, follow-up is hard to trace or a process depends on one person, start with the repeated job and the people responsible for it. The first decision is what needs to change, not which AI tool to buy.',
+    for: 'An operational-problem owner with one repeatable process to examine, access to the people who do it and authority to consider a scoped change.',
+    notFit: 'A free process redesign, a guaranteed savings estimate, an immediate production fix or an open-ended build inferred from an enquiry.',
+    inputs: 'Describe where the process starts and ends, the tools used, who owns each handoff, what goes wrong and what a useful result would look like. Name constraints on access, data and approvals. A non-sensitive example is enough for initial contact; do not send live customer records, credentials or private exports.',
+    engagement: 'We clarify the problem, responsibilities and fit. No process map, tool recommendation, written diagnostic, build estimate or implementation is included in that conversation.',
+    engagementLabel: 'Initial conversation',
+    boundaries: [
+      { label: 'Separately commissioned work', text: 'Depending on the scope we agree, diagnostic work may map the current process, identify a bottleneck, compare suitable tools or approaches and prepare a build estimate. These are possible scope items, not a standard package or promised output. Only the items expressly agreed are included. An estimate depends on its assumptions and is not a fixed quote or authorization to build.' },
+      { label: 'Build boundary', text: 'Application development, configuration, migration, third-party costs, ongoing support and production changes are not included unless separately agreed. A build needs its own scope, responsibilities, commercial terms and approval.' },
+      { label: 'Next decision', text: 'Decide whether to commission diagnostic work, consider a separately scoped build, handle the issue internally or stop. I review enquiries personally and coordinate agreed team roles.' },
+    ],
+    id: 'workflow-consultation',
+    cta: 'Describe one workflow',
+    href: '/contact/',
+    secondaryCta: 'See the capability stack',
+    secondaryHref: '/capabilities/',
+    proofCta: 'See the Qualitech case and its delivery status',
+    proofHref: '/work/qualitech/',
   },
 ];
 
@@ -62,7 +87,7 @@ const frameworks = [
   },
   {
     name: 'The ARC Delivery Model',
-    desc: 'Embedded, not transactional. ARC operates inside the client\'s business as a technical partner, not an outside vendor. Sub-principle: centralise first, automate second. Fix the data foundation before building automation on top of it.',
+    desc: 'Embedded, not transactional: understand the client\'s workflow and responsibilities, then agree the contribution and handover. Centralise first, automate second. Ongoing support is separately agreed, not an automatic part of every engagement.',
   },
   {
     name: 'Good Chefs Sauté Evenly (Goal, Context, Source, Expectation)',
@@ -156,7 +181,7 @@ const frameworkSchema = {
     {
       '@type': 'DefinedTerm',
       name: 'The ARC Delivery Model',
-      description: 'An embedded consulting model where the consultant operates inside the client\'s business as a technical partner. Sub-principle: centralise first, automate second.',
+      description: 'Embedded, not transactional: understand the client\'s workflow and responsibilities, then agree the contribution and handover. Centralise first, automate second. Ongoing support is separately agreed, not an automatic part of every engagement.',
       inDefinedTermSet: 'https://www.antoniocumberbatch.com/services',
     },
     {
@@ -172,6 +197,22 @@ const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Does the first conversation include a process map or assessment?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'No. It clarifies the problem, fit and responsibility. A process map, bottleneck review, tool recommendation, build estimate, Copilot assessment or written design is separate work and is included only if expressly agreed in scope and commercial terms. A build needs a separate approval.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: "Do I need to contact Antonio before trying 3ST's EMR?",
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'No. Create an account on the 3ST product site and review current plans there. Demo and setup help are optional. Portfolio contact is for consulting, delivery work or a specialist contribution, not a compulsory step in the product signup path.',
+      },
+    },
     {
       '@type': 'Question',
       name: 'How much does it cost to move a Caribbean business to Microsoft Azure?',
@@ -201,7 +242,7 @@ const faqSchema = {
       name: 'What does "embedded, not transactional" mean for my business?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Instead of delivering a project and leaving, ARC operates as an ongoing technical partner inside your business, like having a technology department on retainer rather than hiring a one-off vendor.',
+        text: 'It describes working with the people responsible for the system, not an automatic retainer or unrestricted support access. Ongoing support is a separate scope and commercial decision. Initial contact does not include implementation or commit either side to continuing work.',
       },
     },
     {
@@ -252,20 +293,14 @@ const faqSchema = {
   <section style="padding:0 1.5rem 5rem;">
     <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:2rem;">
       {services.map((s) => (
-        <div id={s.id} class:list={['reveal', { 'emr-referral': s.referral }]} style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:16px;overflow:hidden;scroll-margin-top:6rem;">
-          <div style="padding:2.5rem;border-bottom:1px solid var(--color-border);">
+        <div id={s.id} class:list={['reveal', 'service-card', { 'emr-referral': s.referral }]} style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:16px;overflow:hidden;scroll-margin-top:6rem;">
+          <div class="service-heading" style="padding:2.5rem;border-bottom:1px solid var(--color-border);">
             <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--color-accent);display:block;margin-bottom:0.625rem;">{s.num}</span>
             <h2 style="font-family:var(--font-display);font-size:1.75rem;font-weight:800;margin:0 0 0.5rem;">{s.label}</h2>
             <p style="font-size:1.0625rem;color:var(--color-accent);margin:0 0 1.25rem;font-weight:500;">{s.tagline}</p>
             <p style="font-size:1rem;color:#D1CDC6;line-height:1.7;max-width:680px;margin:0;">{s.desc}</p>
           </div>
-          {s.id === 'copilot-enablement' && <div class="copilot-readiness-intro" style="padding:1.75rem 2.5rem;">
-            <h3>Not sure whether your team needs readiness work or adoption support?</h3>
-            <p>Start with the staff readiness checklist. If the gaps are still unclear, send one task, the Copilot experience you use or are considering, and the main obstacles. We can use an initial conversation to clarify fit before discussing a separately scoped assessment, workshop or implementation engagement.</p>
-            <p>The initial conversation does not include a tenant audit, licensing determination, configuration changes or a written assessment.</p>
-            <a href="/resources/#copilot-staff-readiness">Get the staff readiness checklist</a>
-          </div>}
-          <div style="padding:1.75rem 2.5rem;display:grid;grid-template-columns:1fr 1fr auto;gap:1.5rem;align-items:center;">
+          {s.referral ? <div style="padding:1.75rem 2.5rem;display:grid;grid-template-columns:1fr 1fr auto;gap:1.5rem;align-items:center;">
             <div>
               <p style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-text-muted);margin:0 0 0.375rem;">Best for</p>
               <p style="font-size:0.9375rem;color:var(--color-text);margin:0;">{s.for}</p>
@@ -280,9 +315,35 @@ const faqSchema = {
               </a>
               {s.extraNote && <p style="font-size:0.8125rem;color:var(--color-text-muted);margin:0;" set:html={s.extraNote}></p>}
             </div>
-          </div>
+          </div> : <div class="service-details">
+            <dl>
+              <div><dt>Fit</dt><dd>{s.for}</dd></div>
+              <div><dt>Not fit</dt><dd>{s.notFit}</dd></div>
+              <div><dt>Inputs</dt><dd>{s.inputs}</dd></div>
+              <div><dt>{s.engagementLabel}</dt><dd>{s.engagement}</dd></div>
+              {s.boundaries?.map(boundary => <div><dt>{boundary.label}</dt><dd>{boundary.text}</dd></div>)}
+            </dl>
+            <div class="service-links">
+              <a class="service-primary" href={s.href} data-track="project_enquiry_intent" data-track-context={`services-offer-${s.num}`}>{s.cta}</a>
+              {s.secondaryHref && <a href={s.secondaryHref}>{s.secondaryCta}</a>}
+              {s.proofHref && <a href={s.proofHref}>{s.proofCta}</a>}
+            </div>
+          </div>}
         </div>
       ))}
+    </div>
+  </section>
+
+  <section class="doorway-section" aria-labelledby="portfolio-doorways">
+    <div class="doorway-block reveal">
+      <h2 id="portfolio-doorways">Portfolio, ARC and 3ST: different doorways.</h2>
+      <p>This portfolio is the home for my professional work, case studies and writing. Use it to discuss an operational problem or a specialist contribution. ARC Cloud Consulting is my consulting identity, not a new owner for every project shown here. 3 Stripes Technologies is a separate business and the product destination for its EMR.</p>
+      <p>For the EMR, create an account at 3ST; its product site carries current plans. Demo and setup help are optional.</p>
+      <div class="service-links">
+        <a href="https://www.3stripestech.com/signup">Create a 3ST account</a>
+        <a href="https://www.3stripestech.com/pricing">View current 3ST plans</a>
+      </div>
+      <p>For new consulting or delivery work, the contracting and billing entity is agreed for the engagement before work begins. An enquiry does not transfer a client, contract or past project's ownership.</p>
     </div>
   </section>
 
@@ -336,9 +397,18 @@ const faqSchema = {
 </BaseLayout>
 
 <style>
-  .copilot-readiness-intro h3 { font-weight: 700; font-size: 1.125rem; margin-bottom: .75rem; }
-  .copilot-readiness-intro p { line-height: 1.75; color: var(--color-text-muted); margin: .75rem 0; }
-  .copilot-readiness-intro a { display: inline-block; padding: .75rem 0; color: var(--color-accent); }
+  .service-details { padding: 1.75rem 2.5rem; }
+  .service-details dl { display: grid; gap: 1.25rem; margin: 0 0 1.75rem; max-width: 850px; }
+  .service-details dt { font-weight: 700; font-size: 0.875rem; margin-bottom: 0.375rem; }
+  .service-details dd { margin: 0; color: var(--color-text-muted); font-size: 0.9375rem; line-height: 1.75; }
+  .service-links { display: flex; flex-wrap: wrap; gap: 0.875rem 1.5rem; align-items: center; }
+  .service-links a { color: var(--color-accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .service-links .service-primary { display: inline-block; background: var(--color-accent-strong); color: #fff; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; text-decoration: none; }
+  .service-primary:hover { background: var(--color-accent-strong-hover); }
+  .doorway-section { padding: 0 1.5rem 5rem; }
+  .doorway-block { max-width: 1200px; margin: 0 auto; padding: 2rem; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); }
+  .doorway-block h2 { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; margin: 0 0 1rem; }
+  .doorway-block p { max-width: 850px; color: var(--color-text-muted); line-height: 1.75; margin: 1rem 0; }
   /* The longer referral CTA and preserved demo address must not widen the
      grid or clip inside this card. Other service cards retain their styles. */
   .emr-referral :global(a) {
@@ -350,6 +420,8 @@ const faqSchema = {
     min-width: 0;
   }
   @media (max-width: 768px) {
+    .service-card .service-heading, .service-details { padding: 1.5rem !important; }
+    .doorway-block { padding: 1.5rem; }
     [style*="grid-template-columns:1fr 1fr auto"] > div { min-width: 0; }
     [style*="grid-template-columns:1fr 1fr auto"] a { white-space: normal !important; overflow-wrap: anywhere; max-width: 100%; }
     [style*="grid-template-columns:1fr 1fr auto"] {

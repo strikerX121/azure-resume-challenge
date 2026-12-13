@@ -89,8 +89,8 @@ function badgeStyle(status: string): string {
     <div class="case-hero__scrim">
       <p class="case-hero__eyebrow" style="font-size:0.75rem;font-weight:600;text-transform:uppercase;color:var(--color-accent);margin:0 0 1rem;">AI &amp; Automation&nbsp;&middot; n8n&nbsp;&middot; Azure</p>
       <h1 class="case-hero__title" style="font-family:var(--font-display);font-size:clamp(1.875rem,5vw,3.25rem);font-weight:800;color:#fff;margin:0 0 1rem;line-height:1.15;">QT Digital: Qualitech Machining Services</h1>
-      <p style="font-size:1.125rem;color:rgba(255,255,255,0.75);margin:0 0 0.625rem;max-width:620px;">Replacing 7 isolated spreadsheets with a single source of truth.</p>
-      <p style="font-size:0.9375rem;color:rgba(255,255,255,0.62);margin:0;font-style:italic;max-width:620px;">Sales, marketing and operations automation are active. Voice calling, the department portal and HR remain in development.</p>
+      <p style="font-size:1.125rem;color:rgba(255,255,255,0.85);margin:0 0 0.625rem;max-width:620px;">Qualitech's departmental workflows depended on separate spreadsheets and handoffs. I lead the scoping, architecture and delivery coordination around a shared-data approach, working with automation, application and design contributors. The work combines a delivered website, active automation workstreams and further portal development.</p>
+      <p style="font-size:0.9375rem;color:rgba(255,255,255,0.8);margin:0;max-width:620px;">Evidence: November 2026 owner account, reviewed December 2026. Sales, marketing and operations are recorded as active workstreams; the website rebuild is delivered. The portal, voice and HR work are not a completed rollout. These statuses do not establish measured staff adoption, customer reach, savings or acceptance of every workstream.</p>
     </div>
   </div>
 
@@ -154,6 +154,7 @@ function badgeStyle(status: string): string {
     <div style="max-width:900px;margin:0 auto;">
       <div class="reveal" style="margin-bottom:1.5rem;">
         <h2 style="font-family:var(--font-display);font-size:1.625rem;font-weight:800;margin:0;">Workstreams and delivery status</h2>
+        <p style="font-size:0.9375rem;color:var(--color-text-muted);line-height:1.7;margin:1rem 0 0;">Evidence: November 2026 owner account, reviewed December 2026. Sales, marketing and operations are recorded as active workstreams; the website rebuild is delivered. The portal, voice and HR work are not a completed rollout. These statuses do not establish measured staff adoption, customer reach, savings or acceptance of every workstream.</p>
       </div>
       <div class="workstream-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:1rem;">
         {workstreams.map(w => (
@@ -184,24 +185,16 @@ function badgeStyle(status: string): string {
     </div>
   </section>
 
-  <!-- WHY CARIBBEAN BUSINESSES SHOULD CARE -->
-  <section style="padding:0 1.5rem 4rem;">
-    <div class="prose" style="max-width:900px;margin:0 auto;">
-      <h2>Sound familiar?</h2>
-      <p>Most growing businesses across the Caribbean hit the same wall around the same time. The spreadsheets that worked when the team was small start breaking down once you're operating across multiple departments. Nothing connects, nothing has history, and you can't automate a process that depends on someone remembering to update a cell.</p>
-      <p>What we built for Qualitech is a real model for how to fix that: centralise the data first, layer automation on top, then give leadership a portal to see across all of it. No expensive enterprise software. No six-month implementation. Just the right architecture and a team that builds alongside you.</p>
-      <p>If your operation is at that stage, let's talk.</p>
-    </div>
-  </section>
-
   <!-- CTA -->
   <section style="background:var(--color-surface);border-top:1px solid var(--color-border);padding:4rem 1.5rem;">
     <div style="max-width:900px;margin:0 auto;text-align:center;">
-      <h2 style="font-family:var(--font-display);font-size:1.875rem;font-weight:800;margin-bottom:0.875rem;">Want to see what this looks like for your operation?</h2>
-      <p style="color:var(--color-text-muted);margin-bottom:1.75rem;max-width:480px;margin-left:auto;margin-right:auto;">ARC builds embedded technical teams for growing businesses in the Caribbean and beyond.</p>
-      <a href="/contact" data-track="project_enquiry_intent" data-track-context="work-qualitech-cta" style="background:var(--color-accent-strong);color:#fff;padding:0.8125rem 1.75rem;border-radius:8px;font-weight:600;text-decoration:none;font-size:0.9375rem;display:inline-block;transition:background 0.2s;" onmouseover="this.style.background='var(--color-accent-strong-hover)'" onmouseout="this.style.background='var(--color-accent-strong)'">
-        Get in Touch
+      <h2 style="font-family:var(--font-display);font-size:1.875rem;font-weight:800;margin-bottom:0.875rem;">The next step depends on your workflow.</h2>
+      <p style="color:var(--color-text-muted);margin-bottom:1.25rem;max-width:680px;margin-left:auto;margin-right:auto;">The useful lesson is sequencing: understand the repeated job, decide which information should be shared and agree who owns the result before building more automation. The Qualitech workstreams have different delivery states. They are not a promise that every department can be replaced by one ready-made platform.</p>
+      <p style="color:var(--color-text-muted);margin-bottom:1.75rem;max-width:680px;margin-left:auto;margin-right:auto;">If you need help with a similar problem, send one process, its current tools, the handoff that breaks and the result you need. If you already have a team, name the specialist responsibility you want covered. I review enquiries personally. Initial contact is for fit, not a process map, build estimate or production change. Further work needs its own scope and commercial terms.</p>
+      <a href="/contact/" data-track="project_enquiry_intent" data-track-context="work-qualitech-cta" style="background:var(--color-accent-strong);color:#fff;padding:0.8125rem 1.75rem;border-radius:8px;font-weight:600;text-decoration:none;font-size:0.9375rem;display:inline-block;transition:background 0.2s;" onmouseover="this.style.background='var(--color-accent-strong-hover)'" onmouseout="this.style.background='var(--color-accent-strong)'">
+        Describe one workflow or team need
       </a>
+      <p style="margin-top:1.5rem;"><a href="/services/#workflow-consultation" style="color:var(--color-accent);">Read the workflow engagement boundaries</a></p>
     </div>
   </section>
 
@@ -210,6 +203,20 @@ function badgeStyle(status: string): string {
 </BaseLayout>
 
 <style>
+  /* Let the longer opening determine the hero height at every viewport. */
+  .case-hero {
+    height: auto;
+    min-height: 500px;
+  }
+  .case-hero__scrim {
+    position: relative;
+    inset: auto;
+    width: 100%;
+  }
+  .case-hero__scrim > p {
+    line-height: 1.7;
+  }
+
   /* The 380px minimum track cannot fit a 360px viewport, so the grid overflowed
      the page. Collapse to a single column before that happens. */
   @media (max-width: 640px) {

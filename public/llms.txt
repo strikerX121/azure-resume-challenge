@@ -98,19 +98,14 @@ than independently measured.
   claiming, timestamp guards on specific automation trigger paths, closed-period
   enforcement on finance writes, and 31 test suites. Live in production.
 - [SASSI Logistics Platform](https://www.antoniocumberbatch.com/work/sassi/):
-  Antonio-led, team-delivered client work connecting customer pre-alerts,
-  warehouse receiving, invoices and shop-and-ship purchases on Azure.
-  Follow-up warehouse fixes and client review remain open.
+  Customer pre-alerts, warehouse receiving, invoices and shipping information connected through customer and staff portals on Azure. I led scoping, cloud architecture and delivery coordination, with application, design and automation contributors. This is client-platform work, not logistics software offered for sale here.
+  Client platform; follow-up work ongoing. Evidence: December 2026 project record. Later fixes include team-reported releases, not blanket client acceptance or independently verified performance results.
 - [3 Stripes Tech EMR](https://www.antoniocumberbatch.com/work/3-stripes-tech/):
-  a cloud-based EMR built for Caribbean healthcare providers. Co-founded and
-  architected the V3 rebuild. Measured during that rollout: server-driven
-  pagination took a core workflow from 5-10 seconds to under one, and adding a
-  WAF layer dropped sustained CPU from 80-100% to 30-40%. Live in production.
+  A co-founded 3ST product connecting appointments, patient records and consultation notes. I led product scoping, cloud architecture and the V3 rebuild with application and design contributors. The existing product-team account of practice use informs this case, not a new clinical-outcome or performance measurement.
+  V3 launched in 2025; practice use reported by the product team. Evidence: existing product account reviewed December 2026. Current features and plans belong on the 3ST product site.
 - [QT Digital, Qualitech](https://www.antoniocumberbatch.com/work/qualitech/):
-  Antonio-led delivery alongside Hamza on automation and portal development and
-  Rakib on design. Sales, marketing and operations automation are active. The
-  website rebuild is delivered. Voice calling, the department portal and HR
-  remain in development, not a live rollout across all departments.
+  Work on fragmented departmental workflows, combining automation, a delivered website and portal development. I lead scoping, architecture and delivery coordination alongside automation, application and design contributors. The case distinguishes the active workstreams from the portal, voice and HR work still in development.
+  Sales, marketing and operations recorded as active workstreams in the November 2026 owner account; website delivered. Portal, voice and HR are not presented as a completed rollout. Workstream status is not a measured adoption or customer-reach result.
 - [LT Accounting Services](https://www.antoniocumberbatch.com/work/accounting-practice-website/):
   a five-page website for the accounting and tax practice, linking clients
   to the practice's existing secure portal. Ongoing client-requested

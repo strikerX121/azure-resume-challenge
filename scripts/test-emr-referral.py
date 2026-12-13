@@ -71,20 +71,24 @@ def main():
     assert emr == {'@type': 'Service', 'name': NAME, 'description': DESCRIPTION + ' ' + ENGAGEMENT, 'url': URL}
     assert not OBSOLETE.search(json.dumps(emr))
     assert not any(k in n for n in walk(emr) for k in ['offers', 'price', 'priceSpecification', 'priceCurrency', 'availability'])
-    # Compare untouched service items and page-owned graphs to the actual base
-    # revision, not to a hand-translated fixture. This is source parity evidence,
-    # separate from the browser assertions below.
+    # Phase 2 changes three consulting items, method wording and selected FAQs.
+    # Keep the product referral and untouched graphs pinned to the actual base.
     program = """const cp=require('child_process'),vm=require('vm');
-const source=cp.execFileSync('git',['show','dd2af950f9ffc17cac01d34f78fc7884c0535a3b:src/pages/services.astro'],{encoding:'utf8'});
+const source=cp.execFileSync('git',['show','c3d90b66142f6be7069c75adceb1633943261d4b:src/pages/services.astro'],{encoding:'utf8'});
 const code=source.split('---')[1].replace(/^import .*;$/mg,'');
 console.log(JSON.stringify(vm.runInNewContext(code+';({serviceSchema,orgSchema,breadcrumbSchema,frameworkSchema,faqSchema})')));"""
     baseline = json.loads(subprocess.check_output(['node', '-e', program], text=True))
-    # Phase 1 preserves this offer; only its approved contact URL gains a slash.
-    baseline['serviceSchema']['itemListElement'][2]['item']['offers']['url'] = 'https://www.antoniocumberbatch.com/contact/'
-    for i in [0, 2, 3]:
-        assert lists[0]['itemListElement'][i] == baseline['serviceSchema']['itemListElement'][i]
-    for key in ['orgSchema', 'breadcrumbSchema', 'frameworkSchema', 'faqSchema']:
+    assert lists[0]['itemListElement'][1] == baseline['serviceSchema']['itemListElement'][1]
+    for key in ['orgSchema', 'breadcrumbSchema']:
         assert baseline[key] in parsed.blocks, key
+    current_methods = next(b for b in parsed.blocks if b.get('@type') == 'DefinedTermSet')
+    for method in baseline['frameworkSchema']['hasDefinedTerm']:
+        if method['name'] != 'The ARC Delivery Model':
+            assert method in current_methods['hasDefinedTerm']
+    current_faq = next(b for b in parsed.blocks if b.get('@type') == 'FAQPage')
+    for question in baseline['faqSchema']['mainEntity']:
+        if question['name'] != 'What does "embedded, not transactional" mean for my business?':
+            assert question in current_faq['mainEntity']
     assert any(n.get('@type') == 'Person' for n in nodes)
     assert any(n.get('@type') == 'WebSite' for n in nodes)
     cv = {}
