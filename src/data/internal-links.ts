@@ -16,12 +16,12 @@ export const CASE_STUDIES: Record<string, InternalLink> = {
   sassi: {
     href: '/work/sassi',
     label: 'SASSI Logistics Platform',
-    blurb: 'Antonio-led, team-delivered client work connecting customer pre-alerts, warehouse receiving, invoices and shop-and-ship purchases on Azure. Follow-up warehouse fixes and client review remain open.',
+    blurb: 'Antonio-led, team-delivered client work connecting customer pre-alerts, warehouse receiving, invoices and shop-and-ship purchases on Azure. Follow-up work is ongoing; later fixes include team-reported releases, not blanket client acceptance or independently verified results.',
   },
   threeStripes: {
     href: '/work/3-stripes-tech',
     label: '3 Stripes Tech EMR',
-    blurb: 'A cloud-based EMR built for Caribbean healthcare providers, in daily use at ABC Paediatrics: 11 doctors, 7,000+ records, near-paperless.',
+    blurb: 'A co-founded 3ST product connecting appointments, patient records and consultation notes. V3 launched in 2025; practice use is reported by the product team. Current features and plans are on the 3ST product site.',
   },
   esvd: {
     href: '/work/esvd-dashboard',

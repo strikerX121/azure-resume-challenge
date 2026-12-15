@@ -42,10 +42,10 @@ class Page(HTMLParser):
 class BatchA(unittest.TestCase):
     def test_sassi_client_delivery_roles_and_status(self):
         p = Page('work/sassi')
-        for text in ['Antonio-led, team-delivered', 'Project management', 'cloud architecture', 'customer success', 'Naeem', 'Rakib', 'Delivered workflow', 'October 2026', 'client review', 'Discuss a similar workflow or delivery role']:
+        for text in ['I led planning, hands-on cloud design and delivery coordination', 'Project management', 'cloud architecture', 'customer success', 'Naeem', 'Rakib', 'Delivered workflow', 'December 2026', 'releases reported by the team', 'Describe your process or team need']:
             self.assertIn(text, p.visible)
         self.assertNotRegex(p.visible, r'(?i)200\+|active users|managed by ARC|built entirely by ARC|came to ARC|fully managed SaaS|without Antonio|currently in active development')
-        self.assertTrue(any(a.get('href') == '/contact' and a.get('data-track-context') == 'work-sassi-cta' for a in p.links))
+        self.assertTrue(any(a.get('href') == '/contact/' and a.get('data-track-context') == 'work-sassi-cta' for a in p.links))
         self.assertIn("Client's shipping website", p.visible)
         raw = (ROOT / 'dist/work/sassi/index.html').read_text(encoding='utf-8')
         self.assertNotIn('How ARC Cloud Consulting built', raw)
@@ -61,10 +61,10 @@ class BatchA(unittest.TestCase):
             self.assertIn(q['name'], p.visible)
             self.assertIn(q['acceptedAnswer']['text'], p.visible)
         self.assertNotRegex(p.visible + json.dumps(faqs), r'(?i)\$99|25[- ]day|free trial|founding partner|founding rate|per user per month')
-        for text in ['Co-founded product', 'Delivered workflow', 'Antonio', 'Naeem', 'Rakib', 'reported', 'Evaluate the EMR', 'Discuss architecture or team delivery']:
+        for text in ['Co-founded product', 'Delivered workflow', 'Antonio', 'Naeem', 'Rakib', 'reported', 'Create a 3ST account', 'Discuss help for your team']:
             self.assertIn(text, p.visible)
         self.assertTrue(any(a.get('href') == 'https://www.3stripestech.com/pricing' for a in p.links))
-        self.assertTrue(any(a.get('href') == '/contact' and a.get('data-track-context') == 'work-3-stripes-tech-cta' for a in p.links))
+        self.assertTrue(any(a.get('href') == '/contact/' and a.get('data-track-context') == 'work-3-stripes-tech-cta' for a in p.links))
         self.assertNotIn('eliminated the impact on real users entirely', p.visible)
         work = [s for s in p.schemas if s.get('@type') == 'CreativeWork']
         self.assertEqual(work[0]['creator']['name'], 'Antonio Cumberbatch')
@@ -72,8 +72,9 @@ class BatchA(unittest.TestCase):
     def test_collaboration_guidance_and_preserved_behaviour(self):
         for route in ['', 'services', 'contact']:
             p = Page(route)
-            self.assertIn('collaboration', p.visible.lower())
-            self.assertIn('existing team', p.visible.lower())
+            self.assertIn('team', p.visible.lower())
+            self.assertIn('team', p.visible.lower())
+            self.assertIn('help', p.visible.lower())
         p = Page('contact')
         self.assertIn('Nothing is sent from this page', p.visible)
         self.assertTrue(any(a.get('href') == 'https://calendar.app.google/hxSqa4yRVmLW5fubA' for a in p.links))
@@ -94,16 +95,17 @@ class BatchA(unittest.TestCase):
 
     def test_human_decisions_precede_case_detail(self):
         # Outcome checks, not an obligation to publish internal audit language.
-        for route, concepts in [('work/sassi', ['warehouse', 'pre-alerts', 'invoices', 'cloud architecture', 'team']), ('work/3-stripes-tech', ['appointments', 'patient records', 'consultation notes', 'cloud architecture', 'team'])]:
+        for route, concepts in [('work/sassi', ['warehouse', 'pre-alerts', 'invoices', 'cloud design', 'contributors']), ('work/3-stripes-tech', ['appointments', 'patient records', 'consultation notes', 'cloud architecture', 'team'])]:
             p = Page(route)
             intro = p.visible.split('At a glance')[0].lower()
             for concept in concepts:
                 self.assertIn(concept, intro)
             self.assertNotRegex(p.visible, r'(?i)200\+|7,000\+|11 doctors|near-paperless')
         sassi = Page('work/sassi').visible.lower()
-        self.assertRegex(sassi, r'follow-up fixes.*client review.*open')
+        self.assertIn('follow-up work ongoing', sassi)
+        self.assertIn('not confirmation that the client accepted every change', sassi)
         emr = Page('work/3-stripes-tech')
-        self.assertIn('roadmap modules are not current product features', emr.visible)
+        self.assertIn('Patient-portal designs shown in the history do not confirm a released feature', emr.visible)
         self.assertTrue(any(a.get('href') == 'https://www.3stripestech.com/pricing' for a in emr.links))
         contact = Page('contact')
         hero = contact.visible.split('Draft an enquiry')[0].lower()

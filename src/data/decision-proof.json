@@ -1,0 +1,17 @@
+{
+  "sassi": {
+    "desc": "Customer pre-alerts, warehouse receiving, invoices and shipping information connect through customer and staff portals on Azure. I led planning, cloud design and delivery coordination, with developers, designers and automation contributors. This is a custom client platform, not shipping software for sale here.",
+    "status": "Client platform with follow-up work ongoing. Source: December 2026 project record. Later fixes include releases reported by the team. That does not mean the client accepted every change or that performance was independently tested.",
+    "linkLabel": "Read about SASSI and who did what"
+  },
+  "qualitech": {
+    "desc": "Work to connect separate department processes includes automation, a delivered website and portal development. I lead planning, design and delivery coordination with automation contributors, developers and designers. The case separates active work from portal, voice and HR work still in development.",
+    "status": "Sales, marketing and operations were listed as active in the owner's November 2026 account. The website is delivered. Portal, voice and HR work are not fully rolled out. Active status is not a measurement of staff use or customer reach.",
+    "linkLabel": "Read what is delivered at Qualitech"
+  },
+  "emr": {
+    "desc": "I co-founded 3ST, whose EMR connects appointments, patient records and consultation notes. I led product planning, cloud design and the V3 rebuild with developers and designers. Practice use comes from the product team's existing account, not a new measurement of clinical results or performance.",
+    "status": "V3 launched in 2025. Practice use is reported by the product team. Source: existing product account reviewed in December 2026. Check the 3ST product site for current features and plans.",
+    "linkLabel": "Read how we designed and built the EMR"
+  }
+}
