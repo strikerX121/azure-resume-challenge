@@ -25,13 +25,17 @@ test('P1-03/04/06 resource links are ungated static anchors, cloud is unavailabl
 });
 test('P1-07 approved CTAs and scoped fragment contracts', () => {
   assert.ok(html('services').includes('id="copilot-enablement"'));
-  assert.ok(html('services').includes('The initial conversation does not include a tenant audit'));
+  assert.ok(html('services').includes('This is not a setup session, licence decision or written assessment.'));
+  assert.ok(html('services').includes('full audit of your Microsoft environment'));
+  assert.ok(html('services').includes('href="/resources/#copilot-staff-readiness"'));
   assert.ok(read('dist/index.html').includes('Is your team ready for a useful Copilot pilot?'));
   for (const slug of ['good-chefs-saute-evenly-copilot-prompt-framework','vague-prompts-fail-quietly']) assert.ok(html('blog/' + slug).includes('staff readiness checklist'));
 });
-test('P1-08 contact context is additive; email-app draft remains explicit', () => {
+test('P1-08 Copilot preparation persists in Phase 2 guidance; email-app draft remains explicit', () => {
   const page = html('contact');
-  assert.ok(page.includes('Asking about Copilot readiness?'));
+  assert.ok(page.includes('Copilot readiness'));
+  assert.ok(page.includes('Include one staff task, the Copilot product you use or are considering, the people involved and up to three gaps.'));
+  assert.ok(page.includes('href="/resources/#copilot-staff-readiness"'));
   assert.ok(page.includes('Open draft in my email app'));
   assert.ok(page.includes('mailto:antonio.cumberbatch@arccloudconsulting.com'));
   assert.doesNotMatch(page, />Send message<|>Sent[!<]/);

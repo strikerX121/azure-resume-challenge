@@ -58,7 +58,7 @@ with sync_playwright() as p:
                 if route.startswith('/work/'):
                     intro = page.locator('.case-intro' if 'sassi' in route else '.case-hero__scrim')
                     text = intro.inner_text().lower()
-                    for concept in (['warehouse', 'pre-alerts', 'invoices', 'cloud architecture', 'team'] if 'sassi' in route else ['appointments', 'patient records', 'consultation notes', 'cloud architecture', 'team']):
+                    for concept in (['warehouse', 'pre-alerts', 'invoices', 'cloud design', 'contributors'] if 'sassi' in route else ['appointments', 'patient records', 'consultation notes', 'cloud architecture', 'team']):
                         check(concept in text, key + ': initial workflow/role ' + concept)
                     role = intro.locator('p').last
                     box = role.bounding_box()
@@ -87,7 +87,7 @@ with sync_playwright() as p:
                     # not just an inline CTA at the top edge of the viewport.
                     a.evaluate("e => window.scrollTo({top:e.closest('section').getBoundingClientRect().top + scrollY - 76, behavior:'instant'})")
                     page.wait_for_timeout(350)
-                    check(a.get_attribute('href') == '/contact', key + ': consulting destination')
+                    check(a.get_attribute('href') == '/contact/', key + ': consulting destination')
                     check(a.evaluate("e => {let n=e;while(n){if(getComputedStyle(n).opacity==='0')return false;n=n.parentElement;}return true}"), key + ': CTA opacity')
                     capture(f'{slug}-{width}-js-{javascript}-cta.png', 'cta')
                     if javascript:
@@ -96,16 +96,12 @@ with sync_playwright() as p:
                         journeys.append({'source':route,'width':width,'destination':urlsplit(page.url).path})
                         page.goto(base + route, wait_until='networkidle')
                     if '3-stripes' in route:
-                        product = page.get_by_role('link', name='Evaluate the EMR at 3ST', exact=True)
+                        product = page.get_by_role('link', name='View current 3ST plans', exact=True)
                         check(product.get_attribute('href') == 'https://www.3stripestech.com/pricing', key + ': product route')
-                        if javascript:
-                            before = len(blocked)
-                            with context.expect_page() as popup:
-                                product.click()
-                            popup.value.wait_for_timeout(300)
-                            check(any(r['host'] == 'www.3stripestech.com' and r['path'] == '/pricing' for r in blocked[before:]), key + ': intercepted product journey')
-                            popup.value.close()
-                            journeys.append({'source':route,'width':width,'destination':'https://www.3stripestech.com/pricing','intercepted':True})
+                        signup = page.get_by_role('link', name='Create a 3ST account', exact=True)
+                        check(signup.get_attribute('href') == 'https://www.3stripestech.com/signup', key + ': direct account route')
+                        check(not signup.get_attribute('target') and not product.get_attribute('target'), key + ': no forced product tab')
+                        journeys.append({'source':route,'width':width,'destination':'https://www.3stripestech.com/signup','inspected_not_submitted':True})
                     glance = page.get_by_role('heading', name='At a glance', exact=True)
                     glance.evaluate("e => window.scrollTo({top:e.getBoundingClientRect().top + scrollY - 88,behavior:'instant'})")
                     page.wait_for_timeout(200)
@@ -128,15 +124,15 @@ with sync_playwright() as p:
                 page.goto(base, wait_until='networkidle')
                 page.get_by_role('link', name='See relevant work', exact=True).click()
                 check(urlsplit(page.url).path.rstrip('/') == '/work', f'{width}: owner work route')
-                page.locator('main a[href="/work/sassi"]').first.click()
+                page.locator('main a[href="/work/sassi/"]').first.click()
                 check(urlsplit(page.url).path.rstrip('/') == '/work/sassi', f'{width}: owner relevant case')
                 page.locator('a[data-track-context="work-sassi-cta"]').click()
                 check(page.locator('#contact-form').count() == 1, f'{width}: owner enquiry destination')
                 journeys.append({'scenario':'business-owner','width':width,'path':['/','/work','/work/sassi','/contact']})
                 page.goto(base + '/services/', wait_until='networkidle')
                 guidance = page.locator('aside[aria-label="Collaboration and specialist engagements"]')
-                check(all(term in guidance.inner_text().lower() for term in ['individually','existing team','team-delivered']), f'{width}: partner delivery choices')
-                guidance.locator('a').click()
+                check(all(term in guidance.inner_text().lower() for term in ['work alongside your team','team','agree a build']), f'{width}: partner delivery choices')
+                guidance.get_by_role('link', name='Discuss help for your team', exact=True).click()
                 check(urlsplit(page.url).path.rstrip('/') == '/contact', f'{width}: partner destination')
                 journeys.append({'scenario':'partner','width':width,'path':['/services','/contact']})
                 page.goto(base + '/work/sassi/', wait_until='networkidle')

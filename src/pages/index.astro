@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import CollaborationGuidance from '../components/CollaborationGuidance.astro';
+import BuyerChooser from '../components/BuyerChooser.astro';
+import decisionProof from '../data/decision-proof.json';
 import StaticContentFallback from '../components/StaticContentFallback.astro';
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
@@ -41,7 +42,7 @@ const featuredWork = [
   {
     title: 'SASSI Logistics Platform',
     category: 'Logistics & Supply Chain',
-    desc: 'A package-forwarding business moved off WhatsApp and spreadsheets onto a full-stack Azure platform: client portal, admin dashboard, warehouse receiving and an AI support assistant.',
+    ...decisionProof.sassi,
     tags: ['Azure', 'n8n', 'PostgreSQL'],
     href: '/work/sassi/',
     logo: '/images/logos/sassi-logo.svg',
@@ -50,7 +51,7 @@ const featuredWork = [
   {
     title: '3 Stripes Tech EMR',
     category: 'Healthcare IT',
-    desc: 'A co-founded EMR product for Caribbean medical practices, connecting appointments, patient records and consultation notes. I led cloud architecture and the V3 rebuild with the 3ST delivery team.',
+    ...decisionProof.emr,
     tags: ['NestJS', 'React', 'Azure Front Door'],
     href: '/work/3-stripes-tech/',
     logo: '/images/logos/3st-logo.svg',
@@ -59,7 +60,7 @@ const featuredWork = [
   {
     title: 'Qualitech, QT Digital',
     category: 'Automation & Integration',
-    desc: 'Active sales, marketing and operations automation, a delivered website, and voice, portal and HR workstreams in development. Antonio-led, team-delivered work.',
+    ...decisionProof.qualitech,
     tags: ['n8n', 'Retell AI', 'Azure'],
     href: '/work/qualitech/',
     logo: '/images/logos/qualitech-logo.png',
@@ -106,11 +107,6 @@ const services = [
   <section class="hero-grid" style="min-height:90vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:5rem 1.5rem;background:linear-gradient(160deg,#0F1B3D 0%,var(--color-navy) 100%);">
     <div style="max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center;" class="hero-inner">
       <div class="hero-copy">
-        <div class="reveal-immediate" style="display:inline-flex;align-items:center;gap:0.5rem;background:rgba(255,107,43,0.12);border:1px solid rgba(255,107,43,0.25);border-radius:100px;padding:0.375rem 0.875rem;margin-bottom:1.5rem;">
-          <span style="width:8px;height:8px;border-radius:50%;background:var(--color-accent);animation:pulse 2s infinite;"></span>
-          <span style="font-size:0.8125rem;font-weight:500;color:var(--color-accent);">Available for new projects</span>
-        </div>
-
         <h1 class="reveal-immediate" style="font-family:var(--font-display);font-size:clamp(2.25rem,5vw,3.75rem);font-weight:800;line-height:1.12;margin-bottom:1.5rem;color:var(--color-text);">
           Cloud architecture and automation that turn fragmented operations into{' '}
           <span style="color:var(--color-accent);">reliable business systems.</span>
@@ -162,48 +158,7 @@ const services = [
     </div>
   </section>
 
-  <!-- TWO WAYS TO WORK TOGETHER -->
-  <section style="padding:5rem 1.5rem;">
-    <div style="max-width:1200px;margin:0 auto;">
-      <div class="reveal" style="margin-bottom:2.5rem;">
-        <p style="font-size:0.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--color-accent);margin-bottom:0.5rem;">How engagements work</p>
-        <h2 class="accent-line" style="font-family:var(--font-display);font-size:2.25rem;font-weight:800;margin-bottom:0.75rem;">Two ways to work together</h2>
-        <p style="font-size:1rem;color:var(--color-text-muted);max-width:640px;line-height:1.7;margin:0;">
-          Most enquiries fall into one of two shapes. Knowing which one you are before we talk makes the first conversation considerably more useful.
-        </p>
-      </div>
-
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;">
-        <div class="reveal" style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:12px;padding:2rem;">
-          <h3 style="font-family:var(--font-display);font-size:1.25rem;font-weight:700;color:var(--color-text);margin:0 0 0.875rem;">A business with an operational problem</h3>
-          <p style="font-size:0.9375rem;color:var(--color-text-muted);line-height:1.7;margin:0 0 1rem;">
-            You have a process that breaks, duplicates data, or depends on one person remembering to do it. We diagnose a bounded problem, scope an implementation, and deliver it with a team behind it. Ongoing technical support follows if it makes sense, not by default.
-          </p>
-          <p style="font-size:0.875rem;color:var(--color-text-muted);line-height:1.6;margin:0;">
-            Typical work: cloud architecture and migration, systems integration, workflow automation, a custom portal, managed Microsoft 365.
-          </p>
-        </div>
-
-        <div class="reveal" style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:12px;padding:2rem;">
-          <h3 style="font-family:var(--font-display);font-size:1.25rem;font-weight:700;color:var(--color-text);margin:0 0 0.875rem;">A team that needs one specialist</h3>
-          <p style="font-size:0.9375rem;color:var(--color-text-muted);line-height:1.7;margin:0 0 1rem;">
-            You have a delivery team and a gap: an architecture decision to make, an assessment to run, an integration nobody owns. You can contract me directly for that contribution without buying an entire agency alongside it.
-          </p>
-          <p style="font-size:0.875rem;color:var(--color-text-muted);line-height:1.6;margin:0;">
-            Typical work: Azure architecture review, identity and integration design, solution assessment, technical delivery leadership on an existing programme.
-          </p>
-        </div>
-      </div>
-
-      <CollaborationGuidance />
-      <div class="reveal" style="margin-top:1.5rem;background:rgba(255,107,43,0.06);border:1px solid rgba(255,107,43,0.15);border-radius:12px;padding:1.5rem 1.75rem;">
-        <p style="font-size:0.9375rem;color:var(--color-text);margin:0;line-height:1.7;">
-          <strong>Looking for the EMR as a product?</strong> Clinical and practice-management enquiries are handled by 3 Stripes Technologies rather than here.
-          <a href="https://www.3stripestech.com" target="_blank" rel="noopener noreferrer" style="color:var(--color-accent);text-decoration:underline;text-underline-offset:3px;">See 3 Stripes Technologies</a>.
-        </p>
-      </div>
-    </div>
-  </section>
+  <BuyerChooser />
 
   <!-- CERTIFICATIONS -->
   <section style="padding:0 1.5rem 4rem;">
@@ -262,12 +217,13 @@ const services = [
             </div>
             <h3 style="font-family:var(--font-display);font-size:1.25rem;font-weight:700;color:var(--color-text);margin:0 0 0.75rem;">{p.title}</h3>
             <p style="font-size:0.9375rem;color:var(--color-text-muted);line-height:1.6;margin-bottom:1.25rem;">{p.desc}</p>
+            {p.status && <p style="font-size:0.875rem;color:var(--color-text-muted);line-height:1.7;">{p.status}</p>}
             <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.25rem;">
               {p.tags.map(tag => (
                 <span style="font-family:var(--font-mono);font-size:0.75rem;background:var(--color-surface);color:var(--color-text-muted);padding:0.25rem 0.625rem;border-radius:4px;">{tag}</span>
               ))}
             </div>
-            <span style="font-size:0.875rem;font-weight:600;color:var(--color-accent);">View case study &rarr;</span>
+            <span style="font-size:0.875rem;font-weight:600;color:var(--color-accent);">{p.linkLabel ?? 'View case study'} &rarr;</span>
           </a>
         ))}
       </div>
