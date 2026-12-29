@@ -2,8 +2,10 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { postSlug } from '../../data/internal-links';
+import { isRoutablePost } from '../../data/review-gate';
 
-const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+// Drafts are listed only in a flagged local review build (see review-gate.ts).
+const allPosts = await getCollection('blog', isRoutablePost);
 const posts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 const featuredPost = posts[0];
