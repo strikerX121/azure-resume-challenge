@@ -60,7 +60,7 @@ Confirm no subdomain is served over plain HTTP before enabling it.
 ### CSP (report-only first)
 
 ```
-default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdn.onesignal.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://onesignal.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.onesignal.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://onesignal.com https://*.onesignal.com https://cloudflareinsights.com; worker-src 'self'; manifest-src 'self'; frame-src 'self' https://onesignal.com; form-action 'self' https://api.follow.it; base-uri 'self'; object-src 'none'; frame-ancestors 'self'
+default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdn.onesignal.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://onesignal.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.onesignal.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com https://onesignal.com https://*.onesignal.com https://cloudflareinsights.com; worker-src 'self'; manifest-src 'self'; frame-src 'self' https://onesignal.com; form-action 'self' https://api.follow.it; base-uri 'self'; object-src 'none'; frame-ancestors 'self'
 ```
 
 Built from what `dist/` actually loads (2026-12-29 build) plus what a headless
@@ -71,6 +71,7 @@ browser observed on the live site:
 | `'unsafe-inline'` scripts | Astro emits inline `<script type="module">` blocks (nav, reveal, counters, analytics wrapper) and the inline gtag bootstrap. Hashes would change on every build; move to hashes or nonces before enforcing if desired. JSON-LD blocks are data, not executed, and are not affected by `script-src`. |
 | `'unsafe-inline'` styles | Astro scoped `<style>` blocks and many `style=""` attributes. |
 | `www.googletagmanager.com`, `*.google-analytics.com`, `*.analytics.google.com` | GA4 `gtag.js` and its `/g/collect` beacons. |
+| `connect-src https://www.google.com` | GA4 also sends `/g/collect` to `www.google.com` (seen in the 2026-12-29 post-deploy probe on `/` and `/links/`). |
 | `cdn.onesignal.com`, `onesignal.com`, `api.onesignal.com` | OneSignal v16 SDK, its stylesheet and API calls (loaded after first interaction). |
 | `worker-src 'self'` | `/OneSignalSDKWorker.js` service worker. |
 | `static.cloudflareinsights.com`, `cloudflareinsights.com` | Cloudflare Web Analytics beacon, injected by Cloudflare at the edge (not in `dist/`). |
