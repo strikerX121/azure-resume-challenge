@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "prebuild": "node scripts/sync-pricing.mjs",
     "build": "astro build",
+    "build:review": "node scripts/build-review.mjs",
     "preview": "astro preview",
     "test": "node scripts/check-critical-render.mjs --selftest && node scripts/check-content-policy.mjs --selftest && node scripts/check-no-public-credentials.mjs --selftest && node scripts/check-analytics.mjs --selftest && node --test scripts/run-python.test.mjs",
     "test:funnel": "node scripts/run-python.mjs scripts/test-contact-funnel.py",

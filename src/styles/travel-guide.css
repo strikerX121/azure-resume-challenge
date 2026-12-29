@@ -1,0 +1,35 @@
+/* Travel guide extensions, scoped to .prose .tv-* so no existing post changes.
+   Built on the same navy/orange tokens as yellow-fever-preview.css. */
+.prose .tv-figure {margin:2rem 0 1.5rem}
+.prose .tv-figure img {display:block;width:100%;height:auto;border:1px solid var(--color-border);border-radius:12px;background:var(--color-surface-2)}
+.prose .tv-figure figcaption {font-size:.78rem;line-height:1.65;color:var(--color-text-muted);margin:.6rem 0 0}
+.prose .tv-steps {list-style:none;counter-reset:tvstep;padding:0;margin:1.5rem 0}
+.prose .tv-steps>li {counter-increment:tvstep;position:relative;padding:1rem 1.25rem 1rem 3.75rem;margin:0 0 .75rem;background:var(--color-surface);border:1px solid var(--color-border);border-radius:12px}
+.prose .tv-steps>li::before {content:counter(tvstep,decimal-leading-zero);position:absolute;left:1.1rem;top:1rem;font:600 .8rem/1.9 var(--font-mono);color:var(--color-accent)}
+.prose .tv-checklist ol {margin:.5rem 0 1rem;padding-left:1.4rem;list-style:decimal}
+.prose .tv-checklist ol li {padding:.25rem 0}
+.prose .tv-tip {background:var(--color-surface-2);border:1px solid var(--color-border);border-top:3px solid var(--color-accent);border-radius:12px;padding:1.5rem 1.75rem;margin:1.5rem 0}
+.prose .tv-tip h3 {margin:.2rem 0 .75rem;font-size:1.15rem}
+.prose .tv-tip p:last-child {margin-bottom:0}
+.prose .tv-warning {margin:1rem 0 0;padding:.85rem 1rem;border:1px dashed rgba(255,107,43,.55);border-radius:8px;font-size:.9rem}
+.prose .tv-table-wrap {overflow-x:auto;margin:1.5rem 0;border:1px solid var(--color-border);border-radius:12px}
+.prose .tv-table {width:100%;border-collapse:collapse;font-size:.92rem;min-width:420px}
+.prose .tv-table caption {text-align:left;padding:.9rem 1rem .4rem;font:600 .7rem/1.6 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--color-accent)}
+.prose .tv-table th,.prose .tv-table td {padding:.7rem 1rem;border-top:1px solid var(--color-border);text-align:left;vertical-align:top}
+.prose .tv-table thead th {font-size:.78rem;color:var(--color-text-muted);font-weight:600}
+.prose .tv-table td.tv-num,.prose .tv-table th.tv-num {text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.prose .tv-table tfoot td,.prose .tv-table tfoot th {font-weight:700;color:var(--color-text);background:rgba(255,107,43,.06)}
+.prose .tv-note {font-size:.82rem;line-height:1.7;color:var(--color-text-muted)}
+.prose .tv-timeline {list-style:none;padding:0;margin:1.5rem 0;border-left:2px solid var(--color-border)}
+.prose .tv-timeline li {position:relative;padding:0 0 1.1rem 1.4rem}
+.prose .tv-timeline li::before {content:"";position:absolute;left:-7px;top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--color-surface);border:2px solid var(--color-accent)}
+.prose .tv-timeline li:last-child::before {background:var(--color-accent)}
+.prose .tv-timeline strong {display:block;font:600 .75rem/1.6 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--color-accent)}
+/* Site-wide prose lists have no markers (preflight). Restore them only in travel guides. */
+.prose:has(.tv-tip)>ul:not([class]) {list-style:disc}
+.prose:has(.tv-tip)>ul:not([class]) li::marker {color:var(--color-accent)}
+@media(max-width:600px){
+ .prose .tv-tip {padding:1.25rem}
+ .prose .tv-steps>li {padding:.9rem 1rem .9rem 3.25rem}
+ .prose .tv-steps>li::before {left:.9rem;top:.9rem}
+}

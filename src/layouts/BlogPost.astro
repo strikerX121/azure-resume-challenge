@@ -4,7 +4,9 @@ import { Image } from 'astro:assets';
 import meImg from '../assets/images/me.png';
 import type { InternalLink } from '../data/internal-links';
 import { postSlug } from '../data/internal-links';
+import { LOCAL_REVIEW } from '../data/review-gate';
 import '../styles/yellow-fever-preview.css';
+import '../styles/travel-guide.css';
 
 interface Props {
   title: string;
@@ -14,13 +16,18 @@ interface Props {
   category: string;
   tags: string[];
   image?: string;
+  /** Draft posts only render in local review builds; they are always noindex. */
+  draft?: boolean;
   /** Related posts chosen by the caller (see data/internal-links.ts). */
   related?: { id?: string; slug?: string; data: { title: string; description: string; category: string } }[];
   /** Case study / capability links this post should feed. */
   proofLinks?: InternalLink[];
 }
 
-const { title, seoTitle, description, pubDate, category, tags, image, related = [], proofLinks = [] } = Astro.props;
+const { title, seoTitle, description, pubDate, category, tags, image, draft = false, related = [], proofLinks = [] } = Astro.props;
+// Review builds skip the third-party subscription form so no external request
+// or submission can come from a local preview.
+const reviewDraft = draft && LOCAL_REVIEW;
 // Tags, not the broad AI category: automation-only posts are not Copilot posts.
 const isCopilotPost = tags.includes('microsoft copilot');
 const ctaContext = `blog-author:${Astro.url.pathname.replace(/\/$/, '')}`;
@@ -46,6 +53,7 @@ function readTime(body: string) {
   isBlogPost={true}
   pubDate={pubDate.toISOString()}
 >
+  {draft && <meta slot="head" name="robots" content="noindex, nofollow, noarchive" />}
 
   <article>
     <!-- Post hero image. Cover art is generated abstract art
@@ -206,7 +214,7 @@ function readTime(body: string) {
               justify-content: flex-start !important;
             }
           </style>
-          <div class="arc-followit">
+          {!reviewDraft && <div class="arc-followit">
             <div class="followit--follow-form-container" attr-a attr-b attr-c attr-d attr-e attr-f>
               <form action="https://api.follow.it/subscription-form/ODV6eXovbUxrM0pVemdEMWdkaTlCTDZOREx0aEtPTUR6aEZCMCtJYW8xQUc1aXF5SkxJaWFCVStYL3R2TWt3VXQxVUFJYVRUN1pENHNpWTUrbThqWUpmYVpzR01DNEN1SWtDVVc4WDFZcjJpQnpLVkp3TEljcHg1WjFPaWhpSit8eFIrWjdmbnZQYlNrL1FEWklIOWZUbzQwWWpwbnQ3STdCV0taa2ZPV0NYVT0=/8" method="post">
                 <div class="form-preview">
@@ -217,7 +225,7 @@ function readTime(body: string) {
               </form>
               <a href="https://follow.it" class="powered-by-line" target="_blank" rel="noopener">Powered by <img src="https://follow.it/images/colored-logo.svg" alt="follow.it" width="49" height="14" loading="lazy" decoding="async" style="margin-left:6px;opacity:0.6;height:14px;width:auto;" /></a>
             </div>
-          </div>
+          </div>}
         </div>
       </div>
 

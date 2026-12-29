@@ -22,3 +22,6 @@ __MACOSX/
 
 # Azure Functions local settings (contains secrets)
 api/local.settings.json
+
+# Local review build output (scripts/build-review.mjs), never deployed
+dist-review/

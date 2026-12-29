@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+<title>Thailand tourist visa, Trinidad and Tobago passport</title><desc>Designed illustration card: an abstract blank passport-style booklet, a generic approval mark and three dated steps. Not a real document. Key content sits in the central band so the cropped post hero keeps it.</desc>
+<defs><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" stroke="#263350" stroke-opacity=".4"/></pattern><radialGradient id="glow"><stop stop-color="#263e65"/><stop offset="1" stop-color="#0f1624"/></radialGradient></defs>
+<rect width="1200" height="630" fill="#0f1624"/><ellipse cx="600" cy="330" rx="680" ry="380" fill="url(#glow)"/><rect width="1200" height="630" fill="url(#grid)"/>
+<g font-family="Arial,sans-serif">
+<text x="80" y="182" font-size="17" letter-spacing="3" fill="#ff6b2b">TRAVEL / FIRSTHAND NOTES</text>
+<text x="80" y="250" font-size="58" font-weight="700" fill="#e2e8f8">Thailand tourist visa</text>
+<text x="80" y="304" font-size="25" fill="#b4c3de">Trinidad and Tobago passport</text>
+<text x="80" y="340" font-size="25" fill="#b4c3de">Applied from Malaysia, December 2026</text>
+</g>
+<path d="M84 380H640" stroke="#33446a" stroke-width="2"/>
+<g font-family="Arial,sans-serif" font-size="16" letter-spacing="2">
+<circle cx="92" cy="420" r="8" fill="#1c2840" stroke="#ff6b2b" stroke-width="2"/><text x="110" y="426" fill="#b4c3de">DEC 21 APPLIED</text>
+<circle cx="300" cy="420" r="8" fill="#1c2840" stroke="#ff6b2b" stroke-width="2"/><text x="318" y="426" fill="#b4c3de">DEC 24 MORE DOCS</text>
+<circle cx="530" cy="420" r="8" fill="#ff6b2b"/><text x="548" y="426" fill="#ff6b2b">DEC 25 APPROVED</text>
+</g>
+<g transform="translate(830 160) rotate(6 120 150)">
+<rect width="240" height="310" rx="16" fill="#1c2840" stroke="#8fa4c8" stroke-width="2"/>
+<rect x="20" y="20" width="200" height="270" rx="9" stroke="#263350" stroke-width="2"/>
+<circle cx="120" cy="110" r="44" stroke="#8fa4c8" stroke-width="3"/>
+<path d="M76 110H164M120 66C102 86 102 134 120 154M120 66C138 86 138 134 120 154" stroke="#8fa4c8" stroke-width="2"/>
+<path d="M60 200H180M76 226H164" stroke="#8fa4c8" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g transform="translate(1040 420) rotate(-12)">
+<circle r="62" fill="#0f1624" fill-opacity=".85" stroke="#ff6b2b" stroke-width="4"/>
+<circle r="50" stroke="#ff6b2b" stroke-width="2" stroke-dasharray="5 7"/>
+<path d="m-24 2 15 15 33-34" stroke="#ff6b2b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="1120" y="590" text-anchor="end" font-family="Arial,sans-serif" font-size="14" letter-spacing="2" fill="#8fa4c8">ILLUSTRATION</text>
+</svg>
