@@ -42,8 +42,9 @@ export default defineConfig({
   integrations: [
     sitemap({
       // The redirect target is the canonical URL; keep the legacy redirect stub out.
-      // Unpublished drafts never enter the sitemap, even in a local review build.
-      filter: (page) => !page.includes('/blog/four-ingredients-of-a-good-copilot-prompt') && !page.includes('/blog/thailand-tourist-visa-trinidad-tobago'),
+      // Unpublished drafts under local review are added here too, so a review
+      // build never advertises them (see src/data/review-gate.ts).
+      filter: (page) => !page.includes('/blog/four-ingredients-of-a-good-copilot-prompt'),
       serialize(item) {
         const blogMatch = item.url.match(/\/blog\/([^/]+)\/?$/);
         const slug = blogMatch?.[1];

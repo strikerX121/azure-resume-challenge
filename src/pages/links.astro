@@ -13,8 +13,8 @@ const BOOKING_URL = 'https://outlook.office.com/bookwithme/user/77b2fc14002443d1
 const THAI_VISA_ID = 'thailand-tourist-visa-trinidad-tobago';
 const YELLOW_FEVER_ID = 'yellow-fever-vaccine-trinidad';
 
-// Only link posts that have a route in this build. The Thai visa guide is a
-// draft, so it appears here only in a local review build until published.
+// Only link posts that have a route in this build, so a draft guide never
+// produces a dead pinned card.
 const routable = await getCollection('blog', isRoutablePost);
 const byId = new Map(routable.map((p) => [p.id, p]));
 const thaiVisa = byId.get(THAI_VISA_ID);
