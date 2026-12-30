@@ -6,7 +6,7 @@ pubDate: 2026-12-29
 category: "Travel"
 tags: ["Trinidad", "Thailand", "travel preparation", "firsthand notes"]
 image: "/images/blog/thailand-tourist-visa-trinidad-tobago.jpg"
-draft: true
+draft: false
 ---
 
 If you hold a Trinidad and Tobago passport and you are planning a trip to Thailand, you now need a visa before you fly. Since September 15, 2026, Trinidad and Tobago is no longer on Thailand's visa-exempt list, and there is no visa on arrival for us. The application is online, on one official site.

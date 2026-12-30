@@ -10,11 +10,15 @@
 // To publish a reviewed draft: set `draft: false` in its frontmatter, remove
 // its ID from REVIEW_DRAFT_IDS and remove it from the sitemap filter in
 // astro.config.mjs.
+//
+// No draft is under review right now: thailand-tourist-visa-trinidad-tobago
+// was published on 2026-12-30. To review a new draft, add its ID below and its
+// slug to the sitemap filter, then run `npm run build:review`.
 
 export const LOCAL_REVIEW =
   import.meta.env.THAI_VISA_PREVIEW === '1' || process.env.THAI_VISA_PREVIEW === '1';
 
-export const REVIEW_DRAFT_IDS = ['thailand-tourist-visa-trinidad-tobago'];
+export const REVIEW_DRAFT_IDS: string[] = [];
 
 /** True when a post may have a route and appear in on-site listings. */
 export function isRoutablePost(post: { id: string; data: { draft?: boolean } }): boolean {
