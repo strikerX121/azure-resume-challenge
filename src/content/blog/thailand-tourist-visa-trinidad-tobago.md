@@ -45,7 +45,7 @@ This is everything that went into my first submission.
 
 <div class="yf-checklist tv-checklist">
   <p class="yf-kicker">Checklist / First submission</p>
-  <h3>Six documents</h3>
+  <h3>Seven documents</h3>
   <ol>
     <li>Passport bio page: a clear scan, not a screenshot.</li>
     <li>A recent passport photo.</li>
@@ -53,25 +53,28 @@ This is everything that went into my first submission.
     <li>My passport travel history pages.</li>
     <li>Flight details: my flight into Thailand and proof I was leaving.</li>
     <li>An accommodation booking covering the stay.</li>
+    <li>Proof of funds: my last three months of bank statements. The <a href="https://image.mfa.go.th/mfa/0/SRBviAC5gs/e-Visa/69.08.31_PPT-Types_of_Visa.pdf" target="_blank" rel="noopener noreferrer">official Ministry of Foreign Affairs list for tourist visas (PDF)</a> asks for financial evidence of at least 20,000 THB, about US$590 or TT$4,000 (approximate, December 2026 rate).</li>
   </ol>
   <p>Clear scans only. Blurry files or screenshots get sent back.</p>
 </div>
 
 <figure class="tv-figure">
-  <img src="/images/blog/thailand-visa-document-set.svg" alt="Illustration of six document types as blank cards: passport bio page, photo, entry stamp, travel history, flights and accommodation." width="1200" height="630" loading="lazy" decoding="async" />
-  <figcaption>Illustration of the six document types. Not a real document.</figcaption>
+  <img src="/images/blog/thailand-visa-document-set.svg" alt="Illustration of seven document types as blank cards: passport bio page, photo, entry stamp, travel history, flights, accommodation and proof of funds." width="1200" height="630" loading="lazy" decoding="async" />
+  <figcaption>Illustration of the seven document types. Not a real document.</figcaption>
 </figure>
 
 <h2 id="further-documents">When they asked for more</h2>
 
 I submitted on December 21. On December 24, at 2:10 PM Thailand time, an email titled "Request for Further document" arrived from the Thai e-Visa address, thaievisa@mfa.go.th.
 
-My passport bio page and photo had been in the first submission. What I re-uploaded was:
+My passport bio page, photo and proof of funds had been in the first submission, and the request did not ask for them again. What I re-uploaded was:
 
 - my accommodation booking
 - my flights
 - my Malaysian entry stamp
 - my passport travel history pages
+
+The request was specific about the passport: it asked for all passport pages in one PDF, including the blank pages. If you are scanning your passport, put every page in a single file, not just the stamped ones.
 
 I resubmitted all of that the same day. The approval email came on December 25.
 
